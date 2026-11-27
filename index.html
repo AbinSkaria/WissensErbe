@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WissensErbe</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1d2320;--mut:#6b746f;--line:#e2e0d8;--g:#1f9d55;--gb:#e3f5ea;--r:#d64545;--rb:#fbe7e7;--a:#c98a0b;--ab:#fcf1d9;--p:#2f5d50;--pi:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141816;--card:#1e2421;--ink:#ecefed;--mut:#9aa5a0;--line:#2f3833;--gb:#173326;--rb:#3a1d1d;--ab:#3a2e12;--p:#6fb59f;--pi:#10201a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141816;--card:#1e2421;--ink:#ecefed;--mut:#9aa5a0;--line:#2f3833;--gb:#173326;--rb:#3a1d1d;--ab:#3a2e12;--p:#6fb59f;--pi:#10201a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:960px;margin:0 auto;padding:14px}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
+h1{font-size:22px;margin:0}h2{margin:0 0 6px}.mut{color:var(--mut);font-size:13px}
+.chip{background:var(--p);color:var(--pi);border-radius:99px;padding:4px 12px;font-weight:600;font-size:13px}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+button,select,input,textarea{font:inherit;color:var(--ink)}
+nav button,.btn,.seg button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;cursor:pointer;white-space:nowrap}
+nav button.on,.seg button.on,.btn.pri{background:var(--p);color:var(--pi);border-color:var(--p)}
+.btn.pri:disabled{opacity:.5}.seg{display:flex;gap:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+textarea,input[type=text],select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px}
+textarea{min-height:130px;resize:vertical}
+.acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}.acts input[type=text]{flex:1;min-width:140px;width:auto}.acts select{width:auto;max-width:100%}
+.tag{font-size:12px;border-radius:99px;padding:2px 10px;font-weight:600}.tag.ok{background:var(--gb);color:var(--g)}.tag.dr{background:var(--ab);color:var(--a)}
+.warn{background:var(--rb);border-radius:10px;padding:8px 10px;margin:8px 0}.tip{background:var(--gb);border-radius:10px;padding:8px 10px;margin:8px 0}
+ol{padding-left:20px;margin:8px 0}img,video{max-width:100%;border-radius:10px;margin-top:8px}
+#mic.rec{background:var(--r);border-color:var(--r);color:#fff;animation:pl 1s infinite}@keyframes pl{50%{opacity:.6}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.tc{display:flex;gap:12px;align-items:center;border-radius:14px;border:2px solid;padding:12px;transition:background .8s,border-color .8s}
+.tc.r{background:var(--rb);border-color:var(--r)}.tc.a{background:var(--ab);border-color:var(--a)}.tc.g{background:var(--gb);border-color:var(--g)}
+.tc .sc{font-size:30px;font-weight:800;min-width:56px;text-align:center}.tc.r .sc{color:var(--r)}.tc.a .sc{color:var(--a)}.tc.g .sc{color:var(--g)}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--g);transition:width .8s}
+.bub{padding:10px 12px;border-radius:12px;margin:8px 0;max-width:92%;white-space:pre-wrap}.bub.u{background:var(--p);color:var(--pi);margin-left:auto}.bub.b{background:var(--card);border:1px solid var(--line)}
+.lad{display:flex;gap:8px;flex-wrap:wrap}.lad div{flex:1;min-width:110px;text-align:center;border:1px dashed var(--line);border-radius:12px;padding:10px;opacity:.5}.lad div.on{opacity:1;border:2px solid var(--p);font-weight:700}
+.doc{border-left:4px solid var(--line);padding-left:10px;margin:8px 0;font-size:14px}.book h2{font-family:Georgia,serif}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;opacity:0;transition:.3s;pointer-events:none;max-width:90%;z-index:9}#toast.show{opacity:1;transform:translate(-50%,0)}
+section{display:none}section.on{display:block}
+</style></head><body><main>
+<header><div><h1>🌳 WissensErbe</h1><div class="mut">Expert knowledge stays in the company. Findable, usable, verified.</div></div>
+<div class="row"><div class="seg" id="role"><button data-r="expert" class="on">👷 Klaus (expert)</button><button data-r="lena">🧑‍🔧 Lena (newcomer)</button></div><span class="chip" id="lv"></span></div></header>
+<nav id="tabs"><button data-t="cap" class="on">🎙️ Capture</button><button data-t="guide">📘 Guides</button><button data-t="chat">💬 Ask</button><button data-t="game">🏆 Game</button><button data-t="radar">🗺️ Risk Radar</button><button data-t="book">📖 Legacy Book</button></nav>
+
+<section id="v-cap" class="on">
+<div class="card"><div class="row"><b>1 · Capture: talk or add documents</b><select id="lang" style="width:auto"><option value="en-US">English</option><option value="de-DE">Deutsch</option></select></div>
+<input type="text" id="xn" value="Klaus Bauer" style="margin:8px 0" aria-label="Expert name">
+<div class="acts"><button class="btn pri" id="mic">🎙️ Start talking</button><button class="btn" id="demo">Load demo transcript</button><label class="btn">📎 Attach photo/video<input type="file" id="md" accept="image/*,video/*" hidden></label></div>
+<textarea id="tx" placeholder="Live transcript appears here. You can edit it. Voice needs a Chromium browser and mic permission; otherwise type or load the demo." style="margin-top:8px"></textarea>
+<div class="acts"><button class="btn pri" id="gen">✨ Turn into guide</button><span class="mut" id="gs"></span></div></div>
+<div id="capOut"></div>
+<div class="card"><b>Company documents & instructions</b><div class="mut">The system reads these too, but expert knowledge is ranked higher. Upload .txt/.md notes (e.g. Zoom summaries).</div><div id="docs"></div><div class="acts"><label class="btn">⬆️ Add document<input type="file" id="up" accept=".txt,.md,.csv,.json" hidden></label></div></div>
+</section>
+
+<section id="v-guide"><div id="glist"></div></section>
+
+<section id="v-chat"><div class="card"><div id="clog"><div class="bub b">Hi, I’m the WissensErbe assistant. Ask me anything about your machines. I answer from verified expert knowledge first, then company documents.</div></div>
+<div class="acts" id="chips"><button class="btn">Machine 7 gives a tolerance error after lunch</button><button class="btn">There is a grinding noise at high speed</button><button class="btn">What is the lockout procedure?</button><button class="btn">How do I set up the new laser cutter?</button></div>
+<div class="acts"><input type="text" id="q" placeholder="Ask a question…"><button class="btn pri" id="ask">Ask</button></div></div></section>
+
+<section id="v-game"><div id="game"></div></section>
+<section id="v-radar"><div id="radar"></div></section>
+<section id="v-book"><div id="book"></div><div class="acts"><button class="btn pri" id="fw">✍️ Write foreword</button></div></section>
+</main><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const svg=t=>'data:image/svg+xml,'+encodeURIComponent(t);
+const LV=[['Geselle',0,'🔧'],['Meister',100,'🛠️'],['Großmeister',250,'🏅'],['Legende',500,'👑']];
+const TOP=[
+{n:'Machine 7 thermal drift',f:5,l:4,i:5,k:'machine maschine thermal drift tolerance toleranz error spindle spindel coolant kühlmittel temperature temperatur e214 summer'},
+{n:'Bearing noise diagnosis',f:4,l:5,i:5,k:'bearing lager noise geräusch grinding schleifen vibration sound loud replace'},
+{n:'Press 4 startup vibration',f:3,l:3,i:4,k:'press presse hydraulic hydraulik pressure druck startup anlauf valve ventil vibration'},
+{n:'Supplier batch quality',f:4,l:2,i:3,k:'supplier lieferant batch charge material quality qualität reject'},
+{n:'Legacy PLC error codes',f:5,l:5,i:3,k:'plc sps error fehler code alarm steuerung controller reset'},
+{n:'Tool wear by chip colour',f:4,l:3,i:4,k:'tool werkzeug wear verschleiß chip späne colour color farbe dull stumpf'}];
+const sc=t=>t.f*t.l*t.i;
+const DOCS=[
+{id:'d1',title:'Machine 7 manual (excerpt)',text:'Spindle start: warm up for 5 minutes at 30% speed. Coolant temperature must stay below 28 °C. Error E214 indicates thermal drift of the spindle. Wear safety glasses.',img:svg("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 120'><rect width='300' height='120' fill='#e8efe9'/><text x='12' y='26' font-size='14' font-family='sans-serif' fill='#234'>Machine 7: coolant loop</text><rect x='20' y='46' width='80' height='46' fill='#8bb'/><rect x='170' y='46' width='100' height='46' fill='#b98'/><path d='M100 69H170' stroke='#234' stroke-width='3'/><text x='36' y='74' font-size='12' font-family='sans-serif'>Tank</text><text x='194' y='74' font-size='12' font-family='sans-serif'>Spindle</text></svg>")},
+{id:'d2',title:'Safety instruction SA-12 Lockout',text:'Before any maintenance: switch off the main switch, apply your personal lock, verify zero energy. Never reach into the working area while the spindle rotates.'},
+{id:'d3',title:'Maintenance log Press 4 (2019)',text:'March 2019: Press 4 vibration at startup, hydraulic pressure 8 bar below nominal. Replaced valve V3.'}];
+let S={pts:0,log:[],guides:[],docs:DOCS,role:'expert',last:null,gaps:[],fw:''},MEDIA={},SAMPLE=null,DICT=null,REC=null,LIST=false,base='',PEND=null;
+try{const x=localStorage.getItem('we3');if(x)S=Object.assign(S,JSON.parse(x))}catch(e){}
+const save=()=>{try{localStorage.setItem('we3',JSON.stringify(S))}catch(e){}};
+const lvl=p=>{let i=0;LV.forEach((l,j)=>{if(p>=l[1])i=j});return i};
+const tok=s=>(String(s).toLowerCase().match(/[a-zäöüß0-9]{3,}/g)||[]);
+const name=()=>($('#xn').value||'Klaus Bauer').trim();
+const st=i=>{const g=S.guides.filter(x=>x.ti==i);return g.some(x=>x.status=='verified')?'g':g.length?'a':'r'};
+let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),3400)}
+function note(n,why){S.log.unshift({n,why,t:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})})}
+function addPts(n,why){const o=lvl(S.pts);S.pts+=n;note(n,why);if(lvl(S.pts)>o)setTimeout(()=>toast('🎉 Level up! You are now '+LV[lvl(S.pts)][0]+' '+LV[lvl(S.pts)][2]),1800)}
+function best(txt){const t=new Set(tok(txt));let b=0,m=-1;TOP.forEach((p,i)=>{const s=tok(p.k).filter(w=>t.has(w)).length;if(s>m){m=s;b=i}});return b}
+
+/* ---------- capture ---------- */
+const setL=v=>{LIST=v;$('#mic').classList.toggle('rec',v);$('#mic').textContent=v?'⏹ Stop':'🎙️ Start talking'};
+function webspeech(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){toast('Live speech is not available here. Type, or load the demo transcript.');return}
+const r=new R();r.lang=$('#lang').value;r.continuous=true;r.interimResults=true;let fin=base;
+r.onresult=e=>{let it='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=t+' ';else it+=t}$('#tx').value=fin+it};
+r.onend=()=>setL(false);r.onerror=e=>{setL(false);toast('Mic: '+e.error)};try{r.start();REC=r;setL(true)}catch(e){toast('Mic could not start')}}
+function mic(){if(LIST){DICT?DICT.stop():REC&&REC.stop();return}
+base=$('#tx').value?$('#tx').value.trim()+' ':'';
+if(DICT){DICT.start().catch(e=>{if(e&&e.code=='not_granted')toast('Microphone not allowed');else webspeech()})}else webspeech()}
+function heur(tx,rel){const ss=tx.split(/(?<=[.!?])\s+/).map(s=>s.trim()).filter(Boolean);
+const W=/achtung|warnung|vorsicht|niemals|never|danger|gefahr|careful|warning|must not|lock/i,T=/tipp|tip|trick|usually|meist|always|immer|erfahrung/i;
+const warnings=ss.filter(s=>W.test(s));let tip=ss.filter(s=>T.test(s)&&!W.test(s)).pop()||ss[ss.length-1]||'';
+const steps=ss.filter(s=>!W.test(s)&&s!==tip).slice(0,6);
+rel.forEach(d=>{d.o.text.split(/(?<=[.!?])\s+/).filter(s=>W.test(s)).forEach(s=>warnings.push(s+' ('+d.o.title+')'))});
+return{steps:steps.length?steps:[tx.slice(0,200)],warnings:[...new Set(warnings)].slice(0,4),tip,docs:rel.map(d=>d.o.title)}}
+async function gen(){const tx=$('#tx').value.trim();if(!tx){toast('Speak or type something first');return}
+const b=$('#gen');b.disabled=true;$('#gs').textContent='Structuring…';
+const rel=rank(tx).filter(i=>i.k=='doc').slice(0,2);let g=null;
+if(SAMPLE){try{g=await SAMPLE.json('You are WissensErbe. Convert an expert’s spoken explanation into a structured work guide. Use ONLY the expert’s content for steps and tip (keep the tip in the expert’s own words, short). Use COMPANY DOCS only to add safety warnings. Reply with JSON only: {"steps":[3-6 short imperative strings],"warnings":[strings],"tip":"string","docs":["titles of docs used"]}.\nEXPERT TRANSCRIPT:\n'+tx+'\nCOMPANY DOCS:\n'+rel.map(d=>'['+d.o.title+'] '+d.o.text).join('\n'),{cache:false})}catch(e){g=null}}
+if(!g||!Array.isArray(g.steps)||!g.steps.length)g=heur(tx,rel);
+const ti=best(tx),id=Date.now();
+const G={id,expert:name(),topic:TOP[ti].n,ti,steps:g.steps.map(String),warnings:(g.warnings||[]).map(String),tip:String(g.tip||''),
+src:'Voice interview, '+new Date().toLocaleDateString()+(g.docs&&g.docs.length?' · docs: '+g.docs.join(', '):''),status:'draft',helped:0,wrong:0,qs:[],tx};
+S.guides.unshift(G);if(PEND){MEDIA[id]=PEND;PEND=null}S.last=id;
+b.disabled=false;$('#gs').textContent='';toast('Draft guide created. Needs expert approval.');rAll()}
+
+/* ---------- retrieval ---------- */
+function rank(q){const t=new Set(tok(q)),o=[];
+S.guides.forEach(g=>{const n=tok([g.topic,...g.steps,...g.warnings,g.tip,TOP[g.ti].k].join(' ')).filter(w=>t.has(w)).length;if(n)o.push({k:'guide',o:g,sc:n*(g.status=='verified'?3:1.5)})});
+S.docs.forEach(d=>{const n=tok(d.title+' '+d.text).filter(w=>t.has(w)).length;if(n)o.push({k:'doc',o:d,sc:n})});
+return o.sort((a,b)=>b.sc-a.sc).slice(0,4).sort((a,b)=>(a.k=='guide'?0:1)-(b.k=='guide'?0:1))}
+function gcard(g){const m=MEDIA[g.id],ex=S.role=='expert',v=g.status=='verified';
+return`<div class="card" data-id="${g.id}"><div class="row"><b>${esc(g.topic)}</b><span class="tag ${v?'ok':'dr'}">${v?'✓ Verified':'Draft, needs expert approval'}</span></div>
+<div class="mut">${esc(g.expert)} · ${esc(g.src)}</div><ol>${g.steps.map(s=>'<li>'+esc(s)+'</li>').join('')}</ol>
+${g.warnings.length?'<div class="warn">⚠️ '+g.warnings.map(esc).join('<br>⚠️ ')+'</div>':''}<div class="tip">💡 Expert tip: ${esc(g.tip)}</div>
+${m?(m.v?'<video controls src="'+m.u+'"></video>':'<img alt="" src="'+m.u+'">'):''}
+${!v?(ex?'<div class="acts"><select data-sel>'+TOP.map((t,i)=>'<option value="'+i+'"'+(i==g.ti?' selected':'')+'>'+esc(t.n)+'</option>').join('')+'</select><button class="btn pri" data-ap>✓ Approve</button></div>':'<div class="mut">Waiting for expert approval.</div>')
+:'<div class="acts"><button class="btn" data-fb="h">👍 Helped me ('+g.helped+')</button><button class="btn" data-fb="w">⚠️ Wrong or outdated ('+g.wrong+')</button><input type="text" class="qi" placeholder="Question about this guide…"><button class="btn" data-fb="q">❓ Question</button></div>'}
+${g.qs.length?'<div class="mut">Open questions: '+g.qs.map(esc).join(' · ')+'</div>':''}</div>`}
+const dcard=d=>`<div class="doc"><b>📄 ${esc(d.title)}</b><div>${esc(d.text.slice(0,220))}</div>${d.img?'<img alt="" src="'+d.img+'">':''}</div>`;
+async function ask(q){q=q.trim();if(!q)return;const L=$('#clog');$('#q').value='';
+L.insertAdjacentHTML('beforeend','<div class="bub u">'+esc(q)+'</div>');
+const el=document.createElement('div');el.className='bub b';el.textContent='…';L.appendChild(el);
+const hits=rank(q);let ans='';
+if(!hits.length){ans='I couldn’t find anything on this yet. I flagged it as a knowledge gap on the Risk Radar so an expert can fill it.';S.gaps.unshift(q);save();rRadarGaps()}
+else{const fb=()=>{const g=hits.find(h=>h.k=='guide');return g?g.o.expert+' says: '+g.o.steps.slice(0,3).join(' ')+' Tip: '+g.o.tip+(g.o.status=='verified'?' (✓ verified)':' (draft, not yet approved)'):hits[0].o.title+': '+hits[0].o.text};
+if(SAMPLE){try{const ctx=hits.map((h,i)=>h.k=='guide'?'[E'+(i+1)+'] EXPERT '+h.o.expert+' ('+h.o.status+') '+h.o.topic+'. Steps: '+h.o.steps.join(' ')+' Warnings: '+h.o.warnings.join(' ')+' Tip: '+h.o.tip:'[D'+(i+1)+'] DOC '+h.o.title+': '+h.o.text).join('\n');
+const r=await SAMPLE('You are WissensErbe, assistant for a new technician. Answer ONLY from the sources. Prioritise EXPERT sources over DOC sources and say so (e.g. “Klaus recommends…”). Mention if an expert source is only a draft. Always repeat safety warnings. Cite like [E1]. Max 110 words, same language as the question.\nSOURCES:\n'+ctx+'\nQUESTION: '+q,{cache:false,onText:({text})=>{el.textContent=text}});ans=r.text}catch(e){ans=fb()}}else ans=fb()}
+el.textContent=ans;
+if(hits.length)L.insertAdjacentHTML('beforeend',hits.map(h=>h.k=='guide'?gcard(h.o):dcard(h.o)).join(''));
+L.lastElementChild.scrollIntoView({block:'nearest'})}
+
+/* ---------- renders ---------- */
+function rHead(){const i=lvl(S.pts);$('#lv').textContent=LV[i][2]+' '+LV[i][0]+' · '+S.pts+' pts'}
+function rCap(){$('#docs').innerHTML=S.docs.map(d=>'<div class="doc">📄 '+esc(d.title)+'</div>').join('');const g=S.guides.find(x=>x.id==S.last);$('#capOut').innerHTML=g?gcard(g):''}
+function rGuides(){const l=S.guides.filter(g=>S.role=='expert'||g.status=='verified');$('#glist').innerHTML=l.length?l.map(gcard).join(''):'<div class="card mut">No guides yet. Capture one as the expert (Capture tab).</div>'}
+function rGame(){const i=lvl(S.pts),nx=LV[i+1],pr=nx?(S.pts-LV[i][1])/(nx[1]-LV[i][1])*100:100;
+const bd=[['Hans W.',180],['Ingrid M.',95],[name(),S.pts]].sort((a,b)=>b[1]-a[1]);
+$('#game').innerHTML=`<div class="card"><h2>${LV[i][2]} ${LV[i][0]}</h2><div class="mut">${S.pts} impact points${nx?' · '+(nx[1]-S.pts)+' to '+nx[0]:' · max level'}</div><div class="bar"><i style="width:${pr}%"></i></div>
+<div class="lad">${LV.map((l,j)=>'<div class="'+(j==i?'on':'')+'">'+l[2]+'<br>'+l[0]+'<br><span class="mut">'+l[1]+'+</span></div>').join('')}</div></div>
+<div class="card"><b>How you earn points</b><div class="mut">Approved guide +50 · a colleague says “Helped me” +20 · thumbs-down never costs points, but two “wrong or outdated” flags send a guide back to review.</div></div>
+<div class="card"><b>Leaderboard</b>${bd.map((b,j)=>'<div class="row"><span>'+(j+1)+'. '+esc(b[0])+'</span><b>'+b[1]+'</b></div>').join('')}</div>
+<div class="card"><b>Activity</b>${S.log.length?S.log.map(l=>'<div class="row"><span>'+esc(l.why)+'</span><span class="mut">'+(l.n?'+'+l.n+' · ':'')+l.t+'</span></div>').join(''):'<div class="mut">Nothing yet.</div>'}</div>`}
+function buildRadar(){const o=TOP.map((t,i)=>i).sort((a,b)=>sc(TOP[b])-sc(TOP[a]));
+$('#radar').innerHTML='<div class="card"><b id="rp"></b><div class="bar"><i id="rb" style="width:0"></i></div><div class="mut">Score = few people know it (1-5) × leaving soon (1-5) × importance (1-5), max 125.</div></div><div class="grid">'+o.map(i=>{const t=TOP[i];return`<div class="tc r" id="tc${i}"><div class="sc">${sc(t)}</div><div style="flex:1"><b>${esc(t.n)}</b><div class="mut">few ${t.f}/5 × leaving ${t.l}/5 × important ${t.i}/5</div><div class="mut st"></div></div><button class="btn" data-go="${i}">Capture →</button></div>`}).join('')+'</div><div id="gaps"></div>';rRadarGaps()}
+function updRadar(){if(!$('#rp'))buildRadar();const tot=TOP.reduce((s,t)=>s+sc(t),0);let left=0;
+TOP.forEach((t,i)=>{const s=st(i);if(s!='g')left+=sc(t);const e=$('#tc'+i);e.className='tc '+s;e.querySelector('.st').textContent={r:'🔴 At risk, not captured',a:'🟡 Draft captured, needs approval',g:'🟢 Secured by verified expert guide'}[s]});
+const p=Math.round(100-left/tot*100);$('#rp').textContent=p+'% of knowledge risk secured';$('#rb').style.width=p+'%'}
+function rRadarGaps(){const e=$('#gaps');if(e)e.innerHTML=S.gaps.length?'<div class="card"><b>❓ Unanswered questions (knowledge gaps)</b>'+S.gaps.map(g=>'<div class="doc">'+esc(g)+'</div>').join('')+'</div>':''}
+function rBook(){const v=S.guides.filter(g=>g.status=='verified'),h=v.reduce((s,g)=>s+g.helped,0),sec=TOP.filter((t,i)=>st(i)=='g').length;
+$('#book').innerHTML=`<div class="card book"><h2>📖 Legacy Book · ${esc(name())}</h2><div class="mut">${v.length} verified guides · ${h} colleagues helped · ${sec}/${TOP.length} critical topics secured · ${S.pts} impact points</div>${S.fw?'<p style="font-family:Georgia,serif;white-space:pre-wrap">'+esc(S.fw)+'</p>':''}</div>`+
+(v.length?v.map(g=>'<div class="card"><b>'+esc(g.topic)+'</b> <span class="mut">· helped '+g.helped+'×</span><div class="tip">💡 “'+esc(g.tip)+'”</div></div>').join(''):'<div class="card mut">Approve a guide and it becomes part of the book.</div>')}
+async function fw(){const v=S.guides.filter(g=>g.status=='verified');if(!v.length){toast('Approve at least one guide first');return}
+const tips=v.map(g=>g.topic+': '+g.tip).join('\n');S.fw='…';rBook();let t='';
+if(SAMPLE){try{t=(await SAMPLE('Write a warm 70-word foreword (English) for the Legacy Book of the retiring expert '+name()+', summarising what he passes on. Base it only on these tips:\n'+tips,{cache:false})).text}catch(e){}}
+S.fw=t||'Dear colleagues, after many years at this plant, '+name()+' leaves behind more than machines that run: '+v.length+' verified guides and the hard-won tips inside them. Use them, question them, improve them.';rAll()}
+function rAll(){rHead();rCap();rGuides();rGame();updRadar();rBook();save()}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.t){$$('#tabs button').forEach(x=>x.classList.toggle('on',x==b));$$('section').forEach(s=>s.classList.toggle('on',s.id=='v-'+b.dataset.t));return}
+if(b.dataset.r){S.role=b.dataset.r;$$('#role button').forEach(x=>x.classList.toggle('on',x==b));rAll();toast(S.role=='lena'?'Viewing as Lena: only verified guides are shown':'Viewing as Klaus (expert)');return}
+if(b.dataset.go!==undefined){$$('#tabs button')[0].click();toast('Topic: '+TOP[b.dataset.go].n+'. Tell us what you know.');return}
+const c=b.closest('.card'),g=c&&S.guides.find(x=>x.id==c.dataset.id);
+if('ap' in b.dataset&&g){g.status='verified';addPts(50,'Approved guide: '+g.topic);toast('✓ Verified! +50 impact points. Topic is now secured.');rAll()}
+else if(b.dataset.fb&&g){const f=b.dataset.fb;
+if(f=='h'){g.helped++;addPts(20,'Your tip on “'+g.topic+'” helped Lena');toast('🎉 Your tip just helped Lena! +20 pts')}
+else if(f=='w'){g.wrong++;if(g.wrong>=2){g.status='draft';note(0,'Guide “'+g.topic+'” flagged twice, back to review');toast('Flagged. The expert must review this guide again.')}else{note(0,'Lena flagged “'+g.topic+'” as wrong or outdated');toast('Thanks, flagged for expert review')}}
+else{const i=c.querySelector('.qi'),t=i.value.trim();if(!t){toast('Type your question first');return}g.qs.push(t);i.value='';note(0,'Lena asked on “'+g.topic+'”: '+t);toast('Question sent to '+g.expert)}
+rAll()}});
+document.addEventListener('change',e=>{if(e.target.matches('[data-sel]')){const g=S.guides.find(x=>x.id==e.target.closest('.card').dataset.id);if(g){g.ti=+e.target.value;g.topic=TOP[g.ti].n;rAll()}}});
+$('#mic').onclick=mic;$('#gen').onclick=gen;$('#ask').onclick=()=>ask($('#q').value);$('#fw').onclick=fw;
+$('#q').onkeydown=e=>{if(e.key=='Enter')ask($('#q').value)};$('#chips').onclick=e=>{if(e.target.matches('button'))ask(e.target.textContent)};
+$('#demo').onclick=()=>{$('#tx').value='Machine 7 gives a tolerance error E214 after about three hours, especially in summer. First check the coolant temperature, it must stay below 28 degrees. Then let the spindle warm up for five minutes at thirty percent speed before the next cycle. Never open the guard without locking out the main switch. My tip: if the grinding sound gets louder at high speed, the bearing is going, so replace it within two weeks.'};
+$('#md').onchange=e=>{const f=e.target.files[0];if(f){PEND={u:URL.createObjectURL(f),v:f.type.startsWith('video')};toast('Attached to the next guide: '+f.name)}};
+$('#up').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{S.docs.push({id:'u'+Date.now(),title:f.name,text:String(r.result).slice(0,6000)});toast('Document added and indexed');rAll()};r.readAsText(f)};
+rAll();
+if(window.claude&&claude.use){claude.use('sample').then(s=>{SAMPLE=s}).catch(()=>{});
+claude.use('dictation').then(d=>{DICT=d;if(d){const ta=$('#tx');d.onPartial(({text})=>{ta.value=base+text});d.onFinal(({text})=>{base+=text+' ';ta.value=base});d.onState(({state})=>setL(state=='listening'))}}).catch(()=>{})}
+</script></body></html>
