@@ -1,192 +1,749 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WissensErbe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f5f1;--card:#fff;--ink:#1d2320;--mut:#6b746f;--line:#e2e0d8;--g:#1f9d55;--gb:#e3f5ea;--r:#d64545;--rb:#fbe7e7;--a:#c98a0b;--ab:#fcf1d9;--p:#2f5d50;--pi:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141816;--card:#1e2421;--ink:#ecefed;--mut:#9aa5a0;--line:#2f3833;--gb:#173326;--rb:#3a1d1d;--ab:#3a2e12;--p:#6fb59f;--pi:#10201a;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#141816;--card:#1e2421;--ink:#ecefed;--mut:#9aa5a0;--line:#2f3833;--gb:#173326;--rb:#3a1d1d;--ab:#3a2e12;--p:#6fb59f;--pi:#10201a;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-main{max-width:960px;margin:0 auto;padding:14px}
-header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
-h1{font-size:22px;margin:0}h2{margin:0 0 6px}.mut{color:var(--mut);font-size:13px}
-.chip{background:var(--p);color:var(--pi);border-radius:99px;padding:4px 12px;font-weight:600;font-size:13px}
-nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
-button,select,input,textarea{font:inherit;color:var(--ink)}
-nav button,.btn,.seg button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;cursor:pointer;white-space:nowrap}
-nav button.on,.seg button.on,.btn.pri{background:var(--p);color:var(--pi);border-color:var(--p)}
-.btn.pri:disabled{opacity:.5}.seg{display:flex;gap:4px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
-.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-textarea,input[type=text],select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px}
-textarea{min-height:130px;resize:vertical}
-.acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}.acts input[type=text]{flex:1;min-width:140px;width:auto}.acts select{width:auto;max-width:100%}
-.tag{font-size:12px;border-radius:99px;padding:2px 10px;font-weight:600}.tag.ok{background:var(--gb);color:var(--g)}.tag.dr{background:var(--ab);color:var(--a)}
-.warn{background:var(--rb);border-radius:10px;padding:8px 10px;margin:8px 0}.tip{background:var(--gb);border-radius:10px;padding:8px 10px;margin:8px 0}
-ol{padding-left:20px;margin:8px 0}img,video{max-width:100%;border-radius:10px;margin-top:8px}
-#mic.rec{background:var(--r);border-color:var(--r);color:#fff;animation:pl 1s infinite}@keyframes pl{50%{opacity:.6}}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
-.tc{display:flex;gap:12px;align-items:center;border-radius:14px;border:2px solid;padding:12px;transition:background .8s,border-color .8s}
-.tc.r{background:var(--rb);border-color:var(--r)}.tc.a{background:var(--ab);border-color:var(--a)}.tc.g{background:var(--gb);border-color:var(--g)}
-.tc .sc{font-size:30px;font-weight:800;min-width:56px;text-align:center}.tc.r .sc{color:var(--r)}.tc.a .sc{color:var(--a)}.tc.g .sc{color:var(--g)}
-.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--g);transition:width .8s}
-.bub{padding:10px 12px;border-radius:12px;margin:8px 0;max-width:92%;white-space:pre-wrap}.bub.u{background:var(--p);color:var(--pi);margin-left:auto}.bub.b{background:var(--card);border:1px solid var(--line)}
-.lad{display:flex;gap:8px;flex-wrap:wrap}.lad div{flex:1;min-width:110px;text-align:center;border:1px dashed var(--line);border-radius:12px;padding:10px;opacity:.5}.lad div.on{opacity:1;border:2px solid var(--p);font-weight:700}
-.doc{border-left:4px solid var(--line);padding-left:10px;margin:8px 0;font-size:14px}.book h2{font-family:Georgia,serif}
-#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;opacity:0;transition:.3s;pointer-events:none;max-width:90%;z-index:9}#toast.show{opacity:1;transform:translate(-50%,0)}
+:root{--ld0:rgba(255,255,255,.94);--ld1:rgba(246,244,250,.72);--ld2:#fff;--ld3:#f4f3f8;--ld4:rgba(60,60,80,.12);--ld5:#16151c;--ld6:#6e6b7b;--ld7:rgba(118,118,140,.12);--ld8:#fff;--ld9:rgba(0,0,0,.04);--ld10:rgba(122,92,255,.14);--ld11:rgba(255,255,255,.7);--ld12:rgba(255,71,87,.1);--ld13:rgba(255,71,87,.08);--ld14:rgba(58,123,255,.08);--ld15:#cfcbe0;--ld16:rgba(255,255,255,.35);--ld17:#2a2340;--ld18:rgba(255,255,255,.9);--ld19:rgba(250,249,255,.9);--ld20:rgba(122,92,255,.12);--ld21:#d9d6e4;--ld22:#ff9a6b;--ld23:#9b7bff;--ld24:#45a5ff;--ld25:#ff6fae;--ld26:#c9b8ff;--ld27:#2ad4c8;--ld28:#4f8bff;--ld29:#1fb6ff;--ld30:#6ee7d8;--ld31:#a9dcff;--ld32:#ffcf5c;--ld33:#ff6a5c;--ld34:#c23a8a;--ld35:#ff9a5c;--ld36:#ffc4a8;--ld37:#a8e06a;--ld38:#2fb37a;--ld39:#1d8a6a;--ld40:#d6f08a;--ld41:#bfe8c8;--ld42:#c9ccd3;--ld43:#9aa0ab;--ld44:#7a808b;--ld45:#d8dbe0;--ld46:#b8bcc4;--ld47:#1e1b2e}
+:root[data-theme=dark]{--ld0:rgba(30,30,34,.94);--ld1:rgba(40,38,48,.72);--ld2:#2a2a2f;--ld3:#34343a;--ld4:rgba(255,255,255,.1);--ld5:#f4f3f8;--ld6:#a9a6b6;--ld7:rgba(255,255,255,.08);--ld8:#5a5a64;--ld9:rgba(255,255,255,.06);--ld10:rgba(122,92,255,.3);--ld11:rgba(255,255,255,.06);--ld12:rgba(255,71,87,.2);--ld13:rgba(255,71,87,.16);--ld14:rgba(58,123,255,.18);--ld15:#55535f;--ld16:rgba(30,30,40,.4);--ld17:#fff;--ld18:rgba(40,40,48,.9);--ld19:rgba(44,42,54,.9);--ld20:rgba(122,92,255,.25);--ld21:#4a4855;--ld22:#7a2e3a;--ld23:#3b2a8a;--ld24:#123e7a;--ld25:#6a1f55;--ld26:#17122b;--ld27:#0d4f52;--ld28:#14306e;--ld29:#0b3a5c;--ld30:#0f4a4a;--ld31:#081a2b;--ld32:#6e4a10;--ld33:#6e2020;--ld34:#4a1238;--ld35:#5a2a10;--ld36:#2a1010;--ld37:#2a4a12;--ld38:#0f3d2a;--ld39:#0a2e26;--ld40:#2a3a10;--ld41:#0a1a14;--ld42:#3a3d45;--ld43:#2a2d35;--ld44:#1f2228;--ld45:#2f323a;--ld46:#121418;--ld47:#141220}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--ld0:rgba(30,30,34,.94);--ld1:rgba(40,38,48,.72);--ld2:#2a2a2f;--ld3:#34343a;--ld4:rgba(255,255,255,.1);--ld5:#f4f3f8;--ld6:#a9a6b6;--ld7:rgba(255,255,255,.08);--ld8:#5a5a64;--ld9:rgba(255,255,255,.06);--ld10:rgba(122,92,255,.3);--ld11:rgba(255,255,255,.06);--ld12:rgba(255,71,87,.2);--ld13:rgba(255,71,87,.16);--ld14:rgba(58,123,255,.18);--ld15:#55535f;--ld16:rgba(30,30,40,.4);--ld17:#fff;--ld18:rgba(40,40,48,.9);--ld19:rgba(44,42,54,.9);--ld20:rgba(122,92,255,.25);--ld21:#4a4855;--ld22:#7a2e3a;--ld23:#3b2a8a;--ld24:#123e7a;--ld25:#6a1f55;--ld26:#17122b;--ld27:#0d4f52;--ld28:#14306e;--ld29:#0b3a5c;--ld30:#0f4a4a;--ld31:#081a2b;--ld32:#6e4a10;--ld33:#6e2020;--ld34:#4a1238;--ld35:#5a2a10;--ld36:#2a1010;--ld37:#2a4a12;--ld38:#0f3d2a;--ld39:#0a2e26;--ld40:#2a3a10;--ld41:#0a1a14;--ld42:#3a3d45;--ld43:#2a2d35;--ld44:#1f2228;--ld45:#2f323a;--ld46:#121418;--ld47:#141220}}
+
+/* VOICE: a beautifully riced macOS desktop: calm, colourful, premium, simple.
+   IDEA: the company's memory as a Mac app: wallpaper, menu bar, glass window with sidebar, dock.
+   PICTURE: the app window itself; gradient hero cards and rings that fill as knowledge is verified.
+   COLOUR and TYPE: aurora wallpaper (violet, coral, blue); white glass window; per-section accent; SF / Inter.
+   LAYOUT: menu bar, centred window (sidebar + content), floating dock. Phone: full-screen window, dock as tab bar. */
+:root{color-scheme:light dark;
+ --win:var(--ld0);--side:var(--ld1);
+ --card:var(--ld2);--card2:var(--ld3);--sep:var(--ld4);
+ --ink:var(--ld5);--ink2:var(--ld6);
+ --blue:#3a7bff;--violet:#7a5cff;--pink:#ff4f8b;--coral:#ff7a59;--orange:#ffa62b;--green:#22c47a;--teal:#19b8c9;--red:#ff4757;
+ --acc:var(--violet);--spring:cubic-bezier(.2,.9,.25,1.12);--ease:cubic-bezier(.25,.8,.25,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;letter-spacing:-.005em;
+ background:radial-gradient(60% 70% at 12% 18%,var(--w1) 0,transparent 60%),radial-gradient(55% 60% at 88% 12%,var(--w2) 0,transparent 60%),radial-gradient(60% 60% at 78% 92%,var(--w3) 0,transparent 60%),radial-gradient(50% 55% at 18% 95%,var(--w4) 0,transparent 60%),var(--w5);transition:background .6s}
+button,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer;border:0;background:none}
+button:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:8px}
+/* menu bar */
+.menubar{position:fixed;top:0;left:0;right:0;height:30px;z-index:20;display:flex;align-items:center;gap:18px;padding:0 16px;font-size:13px;font-weight:500;color:#fff;background:rgba(20,10,40,.22);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);text-shadow:0 1px 2px rgba(0,0,0,.15)}
+.menubar b{font-weight:700}.menubar .sp{flex:1}.menubar .st{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.menubar .dot{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+.mi{opacity:.92}
+/* window */
+.win{position:fixed;top:46px;left:50%;transform:translateX(-50%);width:min(1120px,calc(100vw - 48px));bottom:104px;background:var(--win);border-radius:14px;box-shadow:0 0 0 .5px rgba(0,0,0,.15),0 30px 80px rgba(30,10,70,.35);display:grid;grid-template-columns:230px minmax(0,1fr);grid-template-rows:52px minmax(0,1fr);overflow:hidden;animation:winIn .7s var(--spring) both}
+@keyframes winIn{from{opacity:0;transform:translateX(-50%) translateY(24px) scale(.96)}}
+.tb{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:0 16px;border-bottom:.5px solid var(--sep)}
+.lights{display:flex;gap:8px;width:198px;flex:none}.lights i{width:12px;height:12px;border-radius:50%;display:block}
+.lights i:nth-child(1){background:#ff5f57}.lights i:nth-child(2){background:#febc2e}.lights i:nth-child(3){background:#28c840}
+.tb .title{font-weight:600;font-size:14px;flex:1;transition:opacity .3s}
+.seg{display:flex;background:var(--ld7);border-radius:8px;padding:2px;position:relative}
+.seg button{position:relative;z-index:1;min-height:28px;padding:0 14px;border-radius:6px;font-size:13px;font-weight:500;color:var(--ink2);transition:color .25s}
+.seg button[aria-pressed=true]{color:var(--ink)}
+.seg .knob{position:absolute;top:2px;bottom:2px;border-radius:6px;background:var(--ld8);box-shadow:0 2px 6px rgba(0,0,0,.12);transition:left .35s var(--spring),width .35s var(--spring)}
+/* sidebar */
+.side{background:var(--side);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-right:.5px solid var(--sep);padding:14px 10px;overflow:auto}
+.side h6{margin:6px 10px 6px;font-size:11px;color:var(--ink2);font-weight:600}
+.side a{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:500;transition:background .2s}
+.side a:hover{background:var(--ld9)}
+.side a[aria-current=page]{background:var(--ld10)}
+.side .mini{margin-top:18px;padding:12px;border-radius:12px;background:var(--ld11);font-size:12px;color:var(--ink2)}
+.side .mini b{display:block;font-size:22px;color:var(--ink)}
+.ic{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;color:#fff;flex:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.ic svg{width:14px;height:14px}
+.g-ov{background:linear-gradient(160deg,#6aa2ff,#3a5bff)}.g-cap{background:linear-gradient(160deg,#ff7a9c,#ff3d6e)}.g-gui{background:linear-gradient(160deg,#ffbe55,#ff8a1f)}.g-risk{background:linear-gradient(160deg,#4fe0a6,#12a874)}.g-leg{background:linear-gradient(160deg,#b28bff,#7a4dff)}
+/* content */
+.content{overflow:auto;padding:28px 36px 40px;scroll-behavior:smooth}
 section{display:none}section.on{display:block}
-</style></head><body><main>
-<header><div><h1>🌳 WissensErbe</h1><div class="mut">Expert knowledge stays in the company. Findable, usable, verified.</div></div>
-<div class="row"><div class="seg" id="role"><button data-r="expert" class="on">👷 Klaus (expert)</button><button data-r="lena">🧑‍🔧 Lena (newcomer)</button></div><span class="chip" id="lv"></span></div></header>
-<nav id="tabs"><button data-t="cap" class="on">🎙️ Capture</button><button data-t="guide">📘 Guides</button><button data-t="chat">💬 Ask</button><button data-t="game">🏆 Game</button><button data-t="radar">🗺️ Risk Radar</button><button data-t="book">📖 Legacy Book</button></nav>
+section.enter .st{animation:up .55s var(--spring) both;animation-delay:calc(var(--i,0)*55ms)}
+@keyframes up{from{opacity:0;transform:translateY(14px) scale(.985)}}
+h1{font-size:30px;line-height:1.1;font-weight:700;letter-spacing:-.02em;margin:0 0 4px}
+.sub{color:var(--ink2);margin:0 0 22px;font-size:15px}
+.lab{font-size:12px;font-weight:600;color:var(--ink2);margin:24px 2px 8px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px}
+.card{background:var(--card);border-radius:14px;box-shadow:0 0 0 .5px var(--sep),0 2px 10px rgba(40,20,90,.05)}
+.cell{display:flex;align-items:center;gap:12px;padding:11px 14px;position:relative;transition:background .2s}
+.cell+.cell::before{content:"";position:absolute;top:0;left:50px;right:0;border-top:.5px solid var(--sep)}
+.cell.nl+.cell::before{left:14px}
+.cell .t{flex:1}.cell .t small{display:block;font-size:12.5px;color:var(--ink2)}
+.hero{border-radius:18px;padding:24px;color:#fff;display:flex;align-items:center;gap:24px;flex-wrap:wrap;position:relative;overflow:hidden;background:linear-gradient(135deg,#7a5cff 0%,#3a7bff 55%,#19b8c9 100%);box-shadow:0 14px 40px rgba(90,60,255,.35)}
+.hero::after{content:"";position:absolute;inset:auto -10% -60% 40%;height:120%;background:radial-gradient(closest-side,rgba(255,255,255,.22),transparent);pointer-events:none}
+.hero .k{font-size:12px;font-weight:600;opacity:.85}.hero .num{font-size:60px;font-weight:700;line-height:1;letter-spacing:-.03em;margin:4px 0 6px;font-variant-numeric:tabular-nums}
+.hero p{margin:0;opacity:.9;max-width:34ch}
+.ring{flex:none;overflow:visible}.ring circle{fill:none;stroke-linecap:round}.ring .p{transition:stroke-dashoffset 1.1s var(--ease),stroke .6s}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:6px 12px;border-radius:999px;font-size:13px;font-weight:500;background:var(--card2)}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;border-radius:10px;min-height:40px;padding:0 18px;font-weight:600;font-size:14px;color:#fff;background:linear-gradient(180deg,#8a70ff,#6a48ff);box-shadow:0 4px 14px rgba(106,72,255,.35),inset 0 1px 0 rgba(255,255,255,.25);text-decoration:none;transition:transform .2s var(--spring),box-shadow .2s}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:scale(.97)}
+.btn.soft{background:var(--card2);color:var(--ink);box-shadow:none}
+.btn.warn{background:var(--ld12);color:var(--red);box-shadow:none}
+.btn.go{background:linear-gradient(180deg,#36d68e,#18b06c);box-shadow:0 4px 14px rgba(24,176,108,.35)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+/* capture */
+.recp{border-radius:18px;padding:26px;text-align:center;color:#fff;background:linear-gradient(140deg,#ff7a59,#ff4f8b 55%,#a04dff);box-shadow:0 14px 40px rgba(255,79,139,.3)}
+.rec{width:84px;height:84px;border-radius:50%;border:3px solid rgba(255,255,255,.7);display:grid;place-items:center;margin:4px auto 12px;transition:transform .3s var(--spring)}
+.rec:hover{transform:scale(1.05)}
+.rec i{width:62px;height:62px;border-radius:50%;background:#fff;transition:all .35s var(--spring)}
+.rec.on i{width:28px;height:28px;border-radius:8px}
+.wave{display:flex;gap:4px;justify-content:center;align-items:center;height:30px;margin-bottom:6px}
+.wave b{width:4px;height:6px;border-radius:3px;background:#fff;opacity:.5;transition:opacity .3s}
+.wave.on b{opacity:1;animation:w .9s ease-in-out infinite}
+.wave b:nth-child(2n){animation-delay:.15s}.wave b:nth-child(3n){animation-delay:.3s}
+@keyframes w{50%{height:28px}}
+.recp small{opacity:.85}
+select{appearance:none;border:0;background:var(--card2);border-radius:8px;padding:6px 12px;min-height:34px}
+textarea{width:100%;min-height:150px;border:0;background:transparent;padding:14px;resize:vertical;display:block;font-size:15px;line-height:1.5}
+/* guides */
+.gcard{padding:20px;margin-bottom:16px}
+.gtop{display:flex;gap:16px;align-items:center}
+.gtop h2{font-size:20px;margin:0;letter-spacing:-.01em}.gtop small{color:var(--ink2);font-size:12.5px}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;margin-top:6px;transition:all .5s}
+.steps{counter-reset:s;list-style:none;padding:0;margin:16px 0 8px}
+.steps li{counter-increment:s;display:flex;gap:12px;padding:6px 0}
+.steps li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:8px;background:linear-gradient(160deg,#ffbe55,#ff8a1f);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.call{display:flex;gap:10px;padding:11px 14px;border-radius:12px;margin:8px 0;font-size:14px}
+.call.w{background:var(--ld13)}.call.w b{color:var(--red)}
+.call.t{background:var(--ld14)}.call.t b{color:var(--blue)}
+.chk{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;flex:none;border:1.5px solid var(--ld15);color:#fff;font-size:12px;font-weight:800;transition:all .4s var(--spring)}
+.chk.ok{background:var(--green);border-color:var(--green);transform:scale(1.05)}
+.vgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
+/* risk */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.tile{border-radius:14px;padding:16px;color:#fff}
+.tile b{display:block;font-size:clamp(20px,2vw,28px);white-space:nowrap;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}.tile span{font-size:12.5px;opacity:.9}
+.bar{height:6px;border-radius:4px;background:var(--card2);overflow:hidden;width:120px}.bar i{display:block;height:100%;border-radius:4px;transition:width 1s var(--ease)}
+/* legacy */
+.prof{display:flex;align-items:center;gap:18px;margin-bottom:20px}
+.av{width:84px;height:84px;border-radius:50%;background:linear-gradient(160deg,#b28bff,#ff7a9c);color:#fff;font-size:30px;font-weight:700;display:grid;place-items:center;box-shadow:0 10px 30px rgba(178,139,255,.45);flex:none}
+.quote{padding:16px 18px;margin-bottom:10px;font-size:15px;border-left:3px solid var(--violet)}
+.quote small{display:block;color:var(--ink2);margin-top:6px;font-size:12px}
+/* dock */
+.dock{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:flex-end;gap:10px;padding:8px 10px;border-radius:22px;background:var(--ld16);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:0 0 0 .5px rgba(255,255,255,.4),0 10px 30px rgba(30,10,70,.25)}
+.dock a{position:relative;display:block;text-decoration:none;transition:transform .3s var(--spring);transform-origin:bottom center}
+.dock a .ic{width:52px;height:52px;border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 10px rgba(0,0,0,.15)}
+.dock a .ic svg{width:26px;height:26px}
+.dock a:hover{transform:translateY(-8px) scale(1.22)}
+.dock a:hover+a,.dock a:has(+a:hover){transform:translateY(-3px) scale(1.08)}
+.dock a::after{content:"";position:absolute;left:50%;bottom:-6px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--ld17);opacity:0;transition:opacity .3s}
+.dock a[aria-current=page]::after{opacity:.8}
+.dock a span{position:absolute;bottom:68px;left:50%;transform:translateX(-50%) translateY(4px);background:var(--ld18);color:var(--ink);font-size:12px;font-weight:500;padding:4px 10px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:all .2s}
+.dock a:hover span{opacity:1;transform:translateX(-50%) translateY(0)}
+/* notification */
+.note{position:fixed;top:40px;right:16px;width:min(92vw,360px);z-index:30;display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:var(--ld19);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 0 0 .5px var(--sep),0 14px 40px rgba(30,10,70,.25);transform:translateX(120%);opacity:0;transition:transform .55s var(--spring),opacity .3s}
+.note.show{transform:none;opacity:1}
+.note .ic{width:36px;height:36px;border-radius:9px}.note .ic svg{width:18px;height:18px}
+.note b{display:flex;justify-content:space-between;font-size:13px}.note b span{font-weight:400;color:var(--ink2)}
+.note p{margin:2px 0 0;font-size:13.5px}
+/* modal sheet */
+.veil{position:fixed;inset:0;z-index:40;background:rgba(20,10,40,.25);opacity:0;pointer-events:none;transition:opacity .3s}
+.veil.show{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:50%;top:50%;z-index:41;width:min(92vw,460px);transform:translate(-50%,-46%) scale(.94);opacity:0;pointer-events:none;background:var(--win);border-radius:16px;padding:22px;box-shadow:0 30px 80px rgba(30,10,70,.4);transition:transform .45s var(--spring),opacity .25s}
+.sheet.show{transform:translate(-50%,-50%) scale(1);opacity:1;pointer-events:auto}
+.sheet h2{margin:0 0 4px;font-size:19px}
+.opt{display:block;width:100%;text-align:left;padding:12px 14px;font-size:14.5px;border-radius:10px;transition:background .2s}
+.opt:hover{background:var(--card2)}
+.hide{display:none}
+.g-stats{background:linear-gradient(160deg,#5fd0ff,#1f8fff)}.g-gift{background:linear-gradient(160deg,#ff9be0,#d84fff)}
+.mbb{color:#fff;font-size:13px;font-weight:500;padding:2px 8px;border-radius:6px;min-height:22px}.mbb:hover{background:rgba(255,255,255,.18)}
+.seg button{padding:0 10px}
+.widget{position:fixed;top:44px;left:16px;z-index:25;width:280px;padding:12px 14px;border-radius:16px;color:#fff;background:rgba(20,14,40,.62);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 0 0 .5px rgba(255,255,255,.25),0 14px 40px rgba(0,0,0,.3);font-size:13px;transition:transform .45s var(--spring),opacity .3s}
+.widget.hide{transform:translateY(-12px) scale(.96);opacity:0;pointer-events:none}
+.wh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.wh button{color:#fff;opacity:.7;min-height:24px;padding:0 6px}
+.wr{display:flex;align-items:center;gap:8px}.recdot{width:10px;height:10px;border-radius:50%;background:#888}.recdot.on{background:#ff4757;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.3}}
+.wg{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px;margin-top:6px}.wg small{display:block;opacity:.7;font-size:11px}.wg b{font-size:16px}
+#wWave b{background:#fff}
+.fp{width:84px;height:84px;margin:6px auto 12px;border-radius:50%;display:grid;place-items:center;color:var(--violet);background:var(--ld20);transition:all .4s}
+.fp.hide{display:none}.fp svg{width:46px;height:46px}.fp.scan{animation:pulse 1s ease-in-out infinite}.fp.ok{color:#fff;background:var(--green)}
+@keyframes pulse{50%{transform:scale(1.08);box-shadow:0 0 0 12px rgba(122,92,255,.15)}}
+.meters{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.meter{background:var(--card2);border-radius:12px;padding:10px 12px}.meter small{color:var(--ink2);font-size:12px;display:block}.meter b{font-size:18px}
+.hbar{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:13px}.hbar span:first-child{width:42%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hbar .bar{flex:1;width:auto;height:10px}.hbar b{width:44px;text-align:right;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:9px 12px;border-bottom:.5px solid var(--sep);text-align:left;white-space:nowrap}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tg{width:40px;height:24px;border-radius:12px;background:var(--ld21);position:relative;min-height:24px;transition:background .25s}.tg::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .3s var(--spring)}
+.tg.on{background:var(--green)}.tg.on::after{transform:translateX(16px)}.tg:disabled{opacity:.55;cursor:default}
+@media(max-width:760px){.dock a .ic{width:38px;height:38px;border-radius:10px}.dock a .ic svg{width:20px;height:20px}.dock{gap:4px}.widget{top:auto;bottom:80px;left:50%;margin-left:-140px}}
+.search{position:relative;flex:0 1 300px}.search input{width:100%;border:0;border-radius:8px;padding:7px 12px;background:var(--card2);min-height:32px;font-size:14px;color:var(--ink)}
+.sres{position:absolute;top:38px;left:0;right:0;z-index:30;background:var(--win);border-radius:12px;box-shadow:0 0 0 .5px var(--sep),0 14px 40px rgba(30,10,70,.25);max-height:320px;overflow:auto;padding:6px}
+.sres button{display:block;width:100%;text-align:left;padding:8px 10px;border-radius:8px;font-size:13.5px}.sres button:hover{background:var(--card2)}.sres small{display:block;color:var(--ink2);font-size:12px}
+.me{display:flex;align-items:center;gap:8px;font-size:13px}.me small{display:block;color:var(--ink2);font-size:11.5px}.av2{width:30px;height:30px;border-radius:50%;background:linear-gradient(160deg,#b28bff,#ff7a9c);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.login{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(20,10,40,.15);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .5s}
+.login.out{opacity:0;pointer-events:none}
+.lcard{width:min(420px,100%);background:var(--win);border-radius:20px;padding:28px;box-shadow:0 30px 80px rgba(30,10,70,.4);animation:winIn .6s var(--spring) both}
+.login .lcard{animation-name:up}
+#lkey,.ain{width:100%;border:0;border-radius:10px;padding:12px 14px;background:var(--card2);font-size:16px;min-height:44px;color:var(--ink);text-align:center;letter-spacing:.08em}
+.ain{text-align:left;letter-spacing:0;font-size:14px;margin-bottom:8px}
+textarea.ain{min-height:90px}
+.msel{min-height:32px;font-size:13px;font-weight:500;padding:4px 10px;border-radius:8px}
+.course{padding:16px;margin-bottom:12px}.lesson{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:14px;border-top:.5px solid var(--sep)}
+.lock{opacity:.75}
 
-<section id="v-cap" class="on">
-<div class="card"><div class="row"><b>1 · Capture: talk or add documents</b><select id="lang" style="width:auto"><option value="en-US">English</option><option value="de-DE">Deutsch</option></select></div>
-<input type="text" id="xn" value="Klaus Bauer" style="margin:8px 0" aria-label="Expert name">
-<div class="acts"><button class="btn pri" id="mic">🎙️ Start talking</button><button class="btn" id="demo">Load demo transcript</button><label class="btn">📎 Attach photo/video<input type="file" id="md" accept="image/*,video/*" hidden></label></div>
-<textarea id="tx" placeholder="Live transcript appears here. You can edit it. Voice needs a Chromium browser and mic permission; otherwise type or load the demo." style="margin-top:8px"></textarea>
-<div class="acts"><button class="btn pri" id="gen">✨ Turn into guide</button><span class="mut" id="gs"></span></div></div>
-<div id="capOut"></div>
-<div class="card"><b>Company documents & instructions</b><div class="mut">The system reads these too, but expert knowledge is ranked higher. Upload .txt/.md notes (e.g. Zoom summaries).</div><div id="docs"></div><div class="acts"><label class="btn">⬆️ Add document<input type="file" id="up" accept=".txt,.md,.csv,.json" hidden></label></div></div>
-</section>
+:root{--w1:var(--ld22);--w2:var(--ld23);--w3:var(--ld24);--w4:var(--ld25);--w5:var(--ld26)}
+[data-wall=ocean]{--w1:var(--ld27);--w2:var(--ld28);--w3:var(--ld29);--w4:var(--ld30);--w5:var(--ld31);--violet:#2a7bff}
+[data-wall=sunset]{--w1:var(--ld32);--w2:var(--ld33);--w3:var(--ld34);--w4:var(--ld35);--w5:var(--ld36);--violet:#ff5c6a}
+[data-wall=forest]{--w1:var(--ld37);--w2:var(--ld38);--w3:var(--ld39);--w4:var(--ld40);--w5:var(--ld41);--violet:#1faa6a}
+[data-wall=graphite]{--w1:var(--ld42);--w2:var(--ld43);--w3:var(--ld44);--w4:var(--ld45);--w5:var(--ld46);--violet:#5a6270}
+.btn{background:linear-gradient(180deg,color-mix(in srgb,var(--violet) 80%,#fff),var(--violet))}
+.logo{width:100%;height:100%;display:block}
+.mlogo{width:16px;height:16px;display:inline-block}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 10px 12px}.brand svg{width:28px;height:28px}.brand b{font-size:15px}
+.biglogo{width:72px;height:72px;margin:0 auto 14px;filter:drop-shadow(0 10px 24px rgba(122,92,255,.45))}
+.nlogo{width:36px;height:36px;flex:none}
+.menu{position:relative}
+.drop{position:absolute;top:calc(100% + 6px);left:0;z-index:50;min-width:220px;padding:6px;border-radius:12px;color:var(--ink);background:var(--win);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 0 0 .5px var(--sep),0 18px 50px rgba(30,10,70,.3);text-shadow:none;transform-origin:top left;animation:pop .22s var(--spring)}
+.drop.right{left:auto;right:0;transform-origin:top right}
+.drop.hide{display:none}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(-4px)}}
+.drop>button{display:block;width:100%;text-align:left;padding:8px 10px;border-radius:8px;font-size:13.5px;font-weight:500}
+.drop>button:hover{background:var(--violet);color:#fff}
+.dh{font-size:11px;font-weight:600;color:var(--ink2);padding:8px 10px 4px}.dt{font-size:12.5px;padding:0 10px 8px;color:var(--ink);font-weight:400;line-height:1.5}
+.seg2{display:flex;gap:2px;background:var(--card2);border-radius:9px;padding:2px;margin:0 6px 6px}
+.seg2 button{flex:1;min-height:30px;border-radius:7px;font-size:12.5px;font-weight:500;color:var(--ink2)}
+.seg2 button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.sw{display:flex;gap:8px;padding:4px 10px 10px}.sw button{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6);transition:transform .2s var(--spring)}
+.sw button:hover{transform:scale(1.12)}.sw button.on{box-shadow:0 0 0 2px var(--win),0 0 0 4px var(--violet)}
+.mpick{display:flex;align-items:center;gap:8px;min-height:32px;padding:0 12px;border-radius:9px;background:var(--card2);font-size:13px;font-weight:600}
+.mdot{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#ff8a5c,#a45cff,#3a7bff)}
+.car{color:var(--ink2);font-size:12px}
+.mlist{min-width:280px}.mlist button{display:flex;flex-direction:column;gap:2px;padding:10px 12px}.mlist small{font-size:12px;font-weight:400;color:var(--ink2)}
+.mlist button:hover small{color:rgba(255,255,255,.85)}.mlist button.on{background:color-mix(in srgb,var(--violet) 14%,transparent)}
+.me{display:flex;align-items:center;gap:8px;font-size:13px;padding:3px 8px 3px 3px;border-radius:999px;min-height:36px;transition:background .2s}.me:hover{background:var(--card2)}
+.prof{width:320px;padding:16px}.prof .pav{width:64px;height:64px;border-radius:50%;background:linear-gradient(160deg,#b28bff,#ff7a9c);color:#fff;font-size:24px;font-weight:700;display:grid;place-items:center;margin:0 auto 8px}
+.prof h3{text-align:center;margin:0;font-size:17px}.prof p{text-align:center;margin:2px 0 10px;color:var(--ink2);font-size:12.5px}
+.prof label{display:block;font-size:11.5px;color:var(--ink2);margin:6px 2px 3px}.prof .ain{text-align:left;letter-spacing:0;font-size:14px;min-height:36px;padding:8px 10px;margin:0}
+.hello{margin:0 0 2px;color:var(--ink2);font-weight:500}
+.ovgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;margin-top:18px}
+.kpis{display:grid;grid-template-rows:repeat(3,1fr);gap:10px}
+.kpi{border-radius:14px;padding:12px 16px;background:var(--card);box-shadow:0 0 0 .5px var(--sep);display:flex;align-items:center;gap:12px}
+.kpi b{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;min-width:56px}.kpi span{font-size:13px;color:var(--ink2)}
+.ovgrid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.why>div{background:var(--card);border-radius:14px;padding:14px;box-shadow:0 0 0 .5px var(--sep);transition:transform .3s var(--spring)}
+.why>div:hover{transform:translateY(-3px)}.why .ic{width:30px;height:30px;border-radius:9px;margin-bottom:8px}.why b{display:block;font-size:13.5px}.why small{font-size:12px;color:var(--ink2)}
+.nextb{margin-left:auto}
+/* widget */
+.widget{top:auto!important;bottom:22px;left:22px;display:flex!important;flex-direction:column-reverse;align-items:flex-start;width:auto;padding:0;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.wpill{display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;color:#fff;background:linear-gradient(135deg,rgba(255,122,89,.85),rgba(164,92,255,.85),rgba(58,123,255,.85));box-shadow:0 10px 30px rgba(60,20,120,.35),inset 0 1px 0 rgba(255,255,255,.35);font-size:13px;min-height:36px}
+.wt{font-variant-numeric:tabular-nums;opacity:.9}.wrs{padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.22);font-weight:600}
+.wbody{margin:0 0 8px;transform-origin:bottom left;width:300px;padding:14px;border-radius:18px;color:#fff;background:rgba(22,14,44,.7);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 0 0 .5px rgba(255,255,255,.25),0 20px 50px rgba(0,0,0,.35);transform-origin:top left;transition:transform .45s var(--spring),opacity .3s,max-height .45s var(--spring);max-height:260px;overflow:hidden}
+.widget.mini .wbody{transform:scale(.6) translateY(20px);opacity:0;max-height:0;padding:0 14px;pointer-events:none}
+.wrow{display:flex;align-items:center;gap:14px}.wrow small{display:block;font-size:11px;opacity:.7}.wrow b{font-size:20px}
+.wbody .wave{justify-content:flex-start;height:26px;margin:10px 0 6px}.wbody .wave b{background:#fff}
+.wlast small{display:block;font-size:11px;opacity:.7}.wlast span{font-size:13px}
+.wx{color:#fff;opacity:.75;font-size:12px;margin-top:8px;min-height:28px;padding:0 10px;border-radius:8px;background:rgba(255,255,255,.12)}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace!important;font-size:12.5px!important;min-height:220px!important;background:var(--ld47)!important;color:#e6e1ff!important;line-height:1.5}
+.pdf{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:10px;background:var(--card2);font-size:13px;font-weight:600;cursor:pointer;margin-top:4px}.pdf input{display:none}
+.req{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:.5px solid var(--sep)}
+@media(max-width:900px){.ovgrid,.ovgrid2{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-rows:none;grid-template-columns:repeat(3,minmax(0,1fr))}.why{grid-template-columns:repeat(2,minmax(0,1fr))}.search{display:none}}
+.clip{margin:12px auto 0;max-width:360px;text-align:left;background:rgba(255,255,255,.18);border-radius:14px;padding:10px 12px}.cliph{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-bottom:6px}.cliph span{opacity:.85}
+.attach{display:inline-block;margin-top:12px;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.2);cursor:pointer}.attach input{display:none}
+.files{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.fchip{display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px;border-radius:12px;background:var(--card2);text-align:left;max-width:100%}
+.fchip b{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:300px}.fchip small{font-size:12px;color:var(--ink2)}
+.pdfi{flex:none;width:36px;height:42px;border-radius:6px;background:var(--red);color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;box-shadow:inset 0 -10px 0 rgba(0,0,0,.12)}
+button.fchip:hover{box-shadow:0 0 0 2px var(--violet)}
+.docv{width:min(94vw,680px);max-height:88vh;overflow:auto;padding:18px}
+.paper{background:#fff;color:#1a1a22;border-radius:8px;padding:28px 32px;box-shadow:0 0 0 .5px rgba(0,0,0,.1),0 8px 30px rgba(0,0,0,.15);font-size:14px}
+.paper .ph{display:flex;align-items:center;gap:10px;border-bottom:1px solid #e6e6ee;padding-bottom:12px;margin-bottom:14px}.paper .ph small{display:block;color:#777;font-size:11.5px}
+.paper h2{margin:0 0 4px;font-size:22px}.paper h3{font-size:14px;margin:16px 0 6px}.paper p{margin:4px 0}.pm{color:#666;font-size:12.5px}
+.stamp{margin-left:auto;font-weight:800;font-size:12px;padding:5px 10px;border-radius:6px;border:2px solid #ff9f0a;color:#c77700;transform:rotate(-4deg)}.stamp.ok{border-color:#22c47a;color:#13955a}
+/* phone */
+@media(max-width:760px){
+ .menubar{display:none}
+ .win{top:0;left:0;right:0;bottom:0;width:auto;transform:none;border-radius:0;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);animation:none}
+ .tb{flex-wrap:wrap;padding:10px 14px;gap:8px}.lights{display:none}.side{display:none}
+ .content{padding:18px 16px 110px}.grid2,.vgrid{grid-template-columns:minmax(0,1fr)}
+ .tiles{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .dock{bottom:10px;gap:6px;padding:6px 8px;border-radius:18px}.dock a .ic{width:46px;height:46px;border-radius:12px}.dock a span{display:none}
+ .dock a:hover,.dock a:hover+a,.dock a:has(+a:hover){transform:none}
+ .note{top:10px;right:50%;transform:translate(50%,-150%)}.note.show{transform:translate(50%,0)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="menubar"><span class="mlogo"><svg viewBox="0 0 48 48" class="logo" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a5c"/><stop offset=".5" stop-color="#a45cff"/><stop offset="1" stop-color="#3a7bff"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lg1)"/><path d="M11 15l6 19 7-14 7 14 6-19" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="11" r="3" fill="#fff"/></svg></span><b>WissensErbe</b>
+ <div class="menu"><button class="mbb" data-menu="file">File</button><div class="drop hide" id="m-file"><button id="mReset">Reset demo</button><button id="signout">Sign out</button></div></div>
+ <div class="menu"><button class="mbb" data-menu="help">Help</button><div class="drop hide" id="m-help"><div class="dh">Shortcuts</div><div class="dt">⌘/Ctrl K · Search<br>⌥ G · Live widget<br>Esc · Close</div><div class="dh">How it works</div><div class="dt">Knowledge is captured by voice, checked against company documents, approved by the expert and confirmed by a peer.</div></div></div>
+ <span class="sp"></span><button class="mbb" id="wToggle">Live ⌥G</button><button class="mbb" id="adminBtn">Admin: off</button>
+ <div class="menu"><button class="mbb" data-menu="theme" id="themeBtn">Theme</button><div class="drop hide right" id="m-theme"><div class="dh">Appearance</div><div class="seg2"><button data-mode="light">☀ Light</button><button data-mode="dark">☾ Dark</button><button data-mode="auto">Auto</button></div><div class="dh">Wallpaper</div><div class="sw"><button data-wall="aurora" style="background:linear-gradient(135deg,#ff9a6b,#9b7bff,#45a5ff)" aria-label="Aurora"></button><button data-wall="ocean" style="background:linear-gradient(135deg,#2ad4c8,#2a7bff,#1b2a8a)" aria-label="Ocean"></button><button data-wall="sunset" style="background:linear-gradient(135deg,#ffcf5c,#ff6a5c,#c23a8a)" aria-label="Sunset"></button><button data-wall="forest" style="background:linear-gradient(135deg,#a8e06a,#2fb37a,#1d5a4a)" aria-label="Forest"></button><button data-wall="graphite" style="background:linear-gradient(135deg,#9aa0ab,#4a4f5c,#1f2228)" aria-label="Graphite"></button></div></div></div>
+ <span class="st"><i class="dot" id="mbDot"></i><span id="mbRisk"></span></span><span id="clock"></span></div>
 
-<section id="v-guide"><div id="glist"></div></section>
+<div class="win">
+  <div class="tb"><div class="lights" aria-hidden="true"><i></i><i></i><i></i></div><div class="title" id="wtitle">Overview</div>
+    <div class="menu"><button class="mpick" data-menu="model" aria-label="AI model"><span class="mdot"></span><span id="mName">Model 2</span><span class="car">⌄</span></button><div class="drop hide mlist" id="m-model"><button data-model="1"><b>Model 1 · Deep</b><small>Most careful. Best for safety-critical guides.</small></button><button data-model="2"><b>Model 2 · Balanced</b><small>Good quality, quick. Recommended.</small></button><button data-model="3"><b>Model 3 · Fast</b><small>Fastest drafts for simple topics.</small></button></div></div><input type="hidden" id="model" value="2"><div class="search"><input id="q" type="search" placeholder="Search knowledge…" aria-label="Search knowledge" autocomplete="off"><div class="sres hide" id="sres"></div></div>
+    <div class="menu"><button class="me" data-menu="prof"><span class="av2" id="meAv"></span><div style="text-align:left"><b id="meName"></b><small id="meRole"></small></div><span class="car">⌄</span></button><div class="drop hide right prof" id="m-prof"></div></div></div>
+  <aside class="side">
+    <div class="brand"><svg viewBox="0 0 48 48" class="logo" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a5c"/><stop offset=".5" stop-color="#a45cff"/><stop offset="1" stop-color="#3a7bff"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lg1)"/><path d="M11 15l6 19 7-14 7 14 6-19" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="11" r="3" fill="#fff"/></svg><b>WissensErbe</b></div>
+    <a href="#overview"><span class="ic g-ov"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2.2"/><rect x="13" y="3" width="8" height="8" rx="2.2"/><rect x="3" y="13" width="8" height="8" rx="2.2"/><rect x="13" y="13" width="8" height="8" rx="2.2"/></svg></span>Overview</a>
+    <a href="#capture"><span class="ic g-cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg></span>Capture</a>
+    <a href="#guides"><span class="ic g-gui"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 5c0-1 .8-2 2-2h5v18H6c-1.2 0-2-.9-2-2zM13 3h5c1.2 0 2 1 2 2v14c0 1.1-.8 2-2 2h-5z"/></svg></span>Guides</a>
+    <a href="#risk"><span class="ic g-risk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/></svg></span>Risk</a>
+    <a href="#stats"><span class="ic g-stats"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="12" width="4" height="9" rx="1.5"/><rect x="10" y="7" width="4" height="14" rx="1.5"/><rect x="17" y="3" width="4" height="18" rx="1.5"/></svg></span>Docs</a>
+    <a href="#rewards"><span class="ic g-gift"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8.5" width="17" height="12" rx="2"/><path d="M3.5 12.5h17M12 8.5v12M12 8.5c-1.5-4-6-4-6-1.5S10 8.5 12 8.5c2 0 6 1 6-1.5s-4.5-2.5-6 1.5"/></svg></span>Rewards</a>
+    <div class="mini">Hall 3 knowledge risk<b id="sideRisk"></b>Klaus retires in 6 months</div>
+  </aside>
+  <div class="content" id="content">
+  <section id="v-overview">
+    <div class="st"><p class="hello" id="hello"></p><h1>Knowledge that stays.</h1></div>
+    <div class="ovgrid">
+      <div class="hero st" style="--i:1"><span id="ovRing"></span><div style="flex:1 1 200px;position:relative;z-index:1"><div class="k">HALL 3 KNOWLEDGE RISK</div><div class="num" id="ovRisk">0%</div><p id="ovTxt"></p></div></div>
+      <div class="kpis st" style="--i:2" id="kpis"></div>
+    </div>
+    <div class="ovgrid2">
+      <div><div class="lab st" style="--i:3">NEXT FOR YOU</div><div class="card st" style="--i:4" id="next"></div></div>
+      <div><div class="lab st" style="--i:3">WHY IT MATTERS</div><div class="why st" style="--i:4">
+        <div><span class="ic" style="background:linear-gradient(160deg,#ff8a8a,#ff4757)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span><b>Knowledge loss</b><small>Voice capture</small></div>
+        <div><span class="ic" style="background:linear-gradient(160deg,#ffbe55,#ff8a1f)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><b>Delays</b><small>Risk shows gaps early</small></div>
+        <div><span class="ic" style="background:linear-gradient(160deg,#c59bff,#8a4dff)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></span><b>Repeated errors</b><small>Safety notes, tips</small></div>
+        <div><span class="ic" style="background:linear-gradient(160deg,#6aa2ff,#3a5bff)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></svg></span><b>Troubleshooting</b><small>Verified guides</small></div>
+        <div><span class="ic" style="background:linear-gradient(160deg,#4fe0a6,#12a874)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9L12 4l9.5 5L12 14z"/><path d="M6.5 11.3V16c3.3 2.3 7.7 2.3 11 0v-4.7"/></svg></span><b>Training cost</b><small>Courses, checks</small></div>
+        <div><span class="ic" style="background:linear-gradient(160deg,#ff9be0,#d84fff)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8.5" width="17" height="12" rx="2"/><path d="M3.5 12.5h17M12 8.5v12"/></svg></span><b>Motivation</b><small>Points, rewards</small></div>
+      </div></div>
+    </div>
+  </section>
 
-<section id="v-chat"><div class="card"><div id="clog"><div class="bub b">Hi, I’m the WissensErbe assistant. Ask me anything about your machines. I answer from verified expert knowledge first, then company documents.</div></div>
-<div class="acts" id="chips"><button class="btn">Machine 7 gives a tolerance error after lunch</button><button class="btn">There is a grinding noise at high speed</button><button class="btn">What is the lockout procedure?</button><button class="btn">How do I set up the new laser cutter?</button></div>
-<div class="acts"><input type="text" id="q" placeholder="Ask a question…"><button class="btn pri" id="ask">Ask</button></div></div></section>
+  <section id="v-capture">
+    <div class="st"><h1>Capture</h1><p class="sub">Talk, don't type. The expert explains the job out loud.</p></div>
+    <div class="grid2">
+      <div>
+        <div class="recp st" style="--i:1">
+          <div class="btns" style="justify-content:center;margin:0 0 12px"><select id="topicSel" aria-label="Topic"></select><select id="lang" aria-label="Language"><option value="en-US">English</option><option value="de-DE">Deutsch</option></select></div>
+          <button class="rec" id="mic" aria-label="Record"><i></i></button>
+          <div class="wave" id="wave"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+          <b id="micState">Tap to record</b><br><small id="micMsg">Records audio and transcribes live in Chrome.</small><div id="clip" class="clip hide"></div><label class="attach">＋ Attach a recording file<input type="file" id="aFile" accept="audio/*,video/*"></label>
+        </div>
+        <div class="lab st" style="--i:2">TRANSCRIPT</div>
+        <div class="card st" style="--i:3"><textarea id="tx" aria-label="Transcript" placeholder="The transcript appears here. On a phone you can also use the keyboard microphone."></textarea></div>
+        <div class="btns st" style="--i:4"><button class="btn soft" id="example">Use example</button><button class="btn" id="make">Create guide</button></div>
+      </div>
+      <div>
+        <div class="lab st" style="--i:2">QUESTIONS FROM COLLEAGUES</div>
+        <div class="card st" style="--i:3" id="bounties"></div>
+        <div class="lab st" style="--i:4">RECENT ACTIVITY</div>
+        <div class="card st" style="--i:5" id="feed"></div>
+      </div>
+    </div>
+  </section>
 
-<section id="v-game"><div id="game"></div></section>
-<section id="v-radar"><div id="radar"></div></section>
-<section id="v-book"><div id="book"></div><div class="acts"><button class="btn pri" id="fw">✍️ Write foreword</button></div></section>
-</main><div id="toast"></div>
+  <section id="v-guides">
+    <div class="st"><h1>Guides</h1><p class="sub">Five checks per guide. Fully verified means zero risk.</p></div>
+    <div class="lab st" style="--i:1">COURSES</div><div id="courses" class="st" style="--i:2"></div><div class="lab st" style="--i:3">ALL GUIDES</div><div id="guideList"></div>
+  </section>
+
+  <section id="v-risk">
+    <div class="st"><h1>Risk</h1><p class="sub">Risk = 100% − verification. Priority from how few people know it, how soon they leave, and how important it is.</p></div>
+    <div class="tiles st" style="--i:1" id="rtiles"></div>
+    <div class="card st" style="--i:2" id="topics"></div>
+  </section>
+
+  <section id="v-stats">
+    <div class="st"><h1>Docs</h1><p class="sub" id="statsSub"></p></div>
+    <div id="reqs" class="st" style="--i:1"></div><div class="tiles st" style="--i:1;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))" id="sTiles"></div>
+    <div class="grid2">
+      <div class="card st" style="--i:2;padding:18px"><div class="lab" style="margin-top:0">RISK BY TOPIC</div><div id="cRisk"></div></div>
+      <div class="card st" style="--i:3;padding:18px;text-align:center"><div class="lab" style="margin-top:0;text-align:left">COMPANY KNOWLEDGE VERIFIED</div><span id="cDonut"></span><div id="cLegend" class="chips" style="justify-content:center;margin-top:10px"></div></div>
+    </div>
+    <div class="card st" style="--i:4;padding:18px;margin-top:18px" id="roleBox"></div>
+    <div class="btns st" style="--i:5"><button class="btn soft" id="exactBtn">Show exact data</button></div>
+    <div class="card st hide" style="--i:6;margin-top:12px;overflow-x:auto" id="exact"></div>
+    <div class="lab st" style="--i:7" id="adminLab">ADMIN MODE</div>
+    <div class="card st" style="--i:8;overflow-x:auto" id="access"></div>
+    <p class="sub st" style="--i:9;font-size:12.5px;margin-top:8px" id="adminNote"></p>
+    <div class="lab st" style="--i:10">COMPANY DOCUMENTS · CLOUD</div><div class="card st" style="--i:11" id="cloud"></div>
+    <div class="btns st" style="--i:12;margin-top:20px"></div>
+  </section>
+
+  <section id="v-rewards">
+    <div class="st"><h1>Rewards</h1><p class="sub">Experts earn points when the AI rates their approved guides. Learners earn points by completing knowledge checks. Points buy real things.</p></div>
+    <div class="tiles st" style="--i:1;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))" id="wallet"></div>
+    <div class="lab st" style="--i:2">SHOP</div>
+    <div class="card st" style="--i:3" id="shop"></div>
+    <div class="lab st" style="--i:4">HOW POINTS ARE DECIDED</div>
+    <div class="card st" style="--i:5"><div class="cell nl"><div class="t">Expert approves a guide<small>The AI scores its quality (steps, safety notes, expert tips). Score = points. No points without expert approval.</small></div></div><div class="cell nl"><div class="t">Peer confirms a guide<small>+20 points to the author</small></div></div><div class="cell nl"><div class="t">Guide helps a colleague<small>+10 points to the author</small></div></div><div class="cell nl"><div class="t">Learner passes a knowledge check<small>+50 points to the learner</small></div></div></div>
+  </section>
+
+  <section id="v-locked">
+    <div class="st" style="text-align:center;padding:60px 10px"><div class="ic g-leg" style="width:64px;height:64px;border-radius:18px;margin:0 auto 16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></div><h1>No access</h1><p class="sub" id="lockTxt"></p></div>
+  </section>
+
+  
+  </div>
+</div>
+
+<nav class="dock" aria-label="Sections">
+  <a href="#overview"><div class="ic g-ov"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2.2"/><rect x="13" y="3" width="8" height="8" rx="2.2"/><rect x="3" y="13" width="8" height="8" rx="2.2"/><rect x="13" y="13" width="8" height="8" rx="2.2"/></svg></div><span>Overview</span></a>
+  <a href="#capture"><div class="ic g-cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg></div><span>Capture</span></a>
+  <a href="#guides"><div class="ic g-gui"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 5c0-1 .8-2 2-2h5v18H6c-1.2 0-2-.9-2-2zM13 3h5c1.2 0 2 1 2 2v14c0 1.1-.8 2-2 2h-5z"/></svg></div><span>Guides</span></a>
+  <a href="#risk"><div class="ic g-risk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/></svg></div><span>Risk</span></a>
+  <a href="#stats"><div class="ic g-stats"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="12" width="4" height="9" rx="1.5"/><rect x="10" y="7" width="4" height="14" rx="1.5"/><rect x="17" y="3" width="4" height="18" rx="1.5"/></svg></div><span>Docs</span></a>
+  <a href="#rewards"><div class="ic g-gift"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8.5" width="17" height="12" rx="2"/><path d="M3.5 12.5h17M12 8.5v12M12 8.5c-1.5-4-6-4-6-1.5S10 8.5 12 8.5c2 0 6 1 6-1.5s-4.5-2.5-6 1.5"/></svg></div><span>Rewards</span></a>
+</nav>
+
+<div class="note" id="note" role="status" aria-live="polite"><div class="nlogo"><svg viewBox="0 0 48 48" class="logo" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a5c"/><stop offset=".5" stop-color="#a45cff"/><stop offset="1" stop-color="#3a7bff"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lg1)"/><path d="M11 15l6 19 7-14 7 14 6-19" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="11" r="3" fill="#fff"/></svg></div><div style="flex:1"><b>WissensErbe <span>now</span></b><p id="noteTxt"></p></div></div>
+<div class="veil" id="veil"></div><div class="sheet docv" id="docv" role="dialog" aria-modal="true" aria-label="Stored PDF"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetT"><h2 id="sheetT">Knowledge check</h2><p class="sub" id="sheetQ" style="margin-bottom:12px"></p><div id="sheetOpts"></div><div class="btns" style="justify-content:flex-end"><button class="btn soft" id="sheetX">Cancel</button></div></div>
+
+<div class="widget hide" id="widget" role="region" aria-label="Live widget">
+ <button class="wpill" id="wPill" aria-expanded="true"><span class="recdot" id="wDot"></span><b id="wRec">Live</b><span id="wTime" class="wt">00:00</span><span id="wRiskS" class="wrs"></span></button>
+ <div class="wbody" id="wBody"><div class="wrow"><span id="wRing"></span><div><small>Hall 3 risk</small><b id="wRisk"></b></div><div><small id="wWho"></small><b id="wPts"></b></div></div>
+ <div class="wave" id="wWave"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+ <div class="wlast"><small>Last event</small><span id="wLast">–</span></div><button class="wx" id="wClose">Hide</button></div></div>
+<div class="sheet" id="pk" role="dialog" aria-modal="true" aria-labelledby="pkT" style="text-align:center"><div class="fp" id="fp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11v3a8 8 0 0 1-1.5 4.5M8.5 8.5A5 5 0 0 1 17 12v1.5M7 12a5 5 0 0 1 .4-2M5.5 17.5A10 10 0 0 0 7 12M15.5 18.5c.6-1.4 1-3 1-4.5M3.5 9a10 10 0 0 1 17 0"/></svg></div><h2 id="pkT"></h2><p class="sub" id="pkTxt"></p><div class="btns" style="justify-content:center"><button class="btn soft" id="pkX">Cancel</button><button class="btn" id="pkGo">Use passkey</button></div><p class="sub" style="font-size:12px;margin:12px 0 0">Simulated passkey for the demo.</p></div>
+<div class="login" id="login"><div class="lcard"><div class="biglogo"><svg viewBox="0 0 48 48" class="logo" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a5c"/><stop offset=".5" stop-color="#a45cff"/><stop offset="1" stop-color="#3a7bff"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#lg1)"/><path d="M11 15l6 19 7-14 7 14 6-19" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="11" r="3" fill="#fff"/></svg></div>
+<h1 style="text-align:center">WissensErbe</h1><p class="sub" style="text-align:center">Enter the passkey your company issued for your role.</p>
+<form id="lform"><input id="lkey" placeholder="Passkey, e.g. KW-7731" autocomplete="off" aria-label="Passkey"><button class="btn" style="width:100%;margin-top:10px" type="submit">Continue</button></form>
+<div class="fp hide" id="lfp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11v3a8 8 0 0 1-1.5 4.5M8.5 8.5A5 5 0 0 1 17 12v1.5M7 12a5 5 0 0 1 .4-2M5.5 17.5A10 10 0 0 0 7 12M15.5 18.5c.6-1.4 1-3 1-4.5M3.5 9a10 10 0 0 1 17 0"/></svg></div>
+<p class="sub" id="lmsg" style="text-align:center;margin:10px 0 0"></p>
+<details style="margin-top:14px"><summary class="sub" style="cursor:pointer;margin:0">Demo passkeys</summary><div id="lhint" class="sub" style="font-size:13px;margin:8px 0 0"></div></details></div></div>
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const svg=t=>'data:image/svg+xml,'+encodeURIComponent(t);
-const LV=[['Geselle',0,'🔧'],['Meister',100,'🛠️'],['Großmeister',250,'🏅'],['Legende',500,'👑']];
-const TOP=[
-{n:'Machine 7 thermal drift',f:5,l:4,i:5,k:'machine maschine thermal drift tolerance toleranz error spindle spindel coolant kühlmittel temperature temperatur e214 summer'},
-{n:'Bearing noise diagnosis',f:4,l:5,i:5,k:'bearing lager noise geräusch grinding schleifen vibration sound loud replace'},
-{n:'Press 4 startup vibration',f:3,l:3,i:4,k:'press presse hydraulic hydraulik pressure druck startup anlauf valve ventil vibration'},
-{n:'Supplier batch quality',f:4,l:2,i:3,k:'supplier lieferant batch charge material quality qualität reject'},
-{n:'Legacy PLC error codes',f:5,l:5,i:3,k:'plc sps error fehler code alarm steuerung controller reset'},
-{n:'Tool wear by chip colour',f:4,l:3,i:4,k:'tool werkzeug wear verschleiß chip späne colour color farbe dull stumpf'}];
-const sc=t=>t.f*t.l*t.i;
-const DOCS=[
-{id:'d1',title:'Machine 7 manual (excerpt)',text:'Spindle start: warm up for 5 minutes at 30% speed. Coolant temperature must stay below 28 °C. Error E214 indicates thermal drift of the spindle. Wear safety glasses.',img:svg("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 120'><rect width='300' height='120' fill='#e8efe9'/><text x='12' y='26' font-size='14' font-family='sans-serif' fill='#234'>Machine 7: coolant loop</text><rect x='20' y='46' width='80' height='46' fill='#8bb'/><rect x='170' y='46' width='100' height='46' fill='#b98'/><path d='M100 69H170' stroke='#234' stroke-width='3'/><text x='36' y='74' font-size='12' font-family='sans-serif'>Tank</text><text x='194' y='74' font-size='12' font-family='sans-serif'>Spindle</text></svg>")},
-{id:'d2',title:'Safety instruction SA-12 Lockout',text:'Before any maintenance: switch off the main switch, apply your personal lock, verify zero energy. Never reach into the working area while the spindle rotates.'},
-{id:'d3',title:'Maintenance log Press 4 (2019)',text:'March 2019: Press 4 vibration at startup, hydraulic pressure 8 bar below nominal. Replaced valve V3.'}];
-let S={pts:0,log:[],guides:[],docs:DOCS,role:'expert',last:null,gaps:[],fw:''},MEDIA={},SAMPLE=null,DICT=null,REC=null,LIST=false,base='',PEND=null;
-try{const x=localStorage.getItem('we3');if(x)S=Object.assign(S,JSON.parse(x))}catch(e){}
-const save=()=>{try{localStorage.setItem('we3',JSON.stringify(S))}catch(e){}};
-const lvl=p=>{let i=0;LV.forEach((l,j)=>{if(p>=l[1])i=j});return i};
-const tok=s=>(String(s).toLowerCase().match(/[a-zäöüß0-9]{3,}/g)||[]);
-const name=()=>($('#xn').value||'Klaus Bauer').trim();
-const st=i=>{const g=S.guides.filter(x=>x.ti==i);return g.some(x=>x.status=='verified')?'g':g.length?'a':'r'};
-let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),3400)}
-function note(n,why){S.log.unshift({n,why,t:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})})}
-function addPts(n,why){const o=lvl(S.pts);S.pts+=n;note(n,why);if(lvl(S.pts)>o)setTimeout(()=>toast('🎉 Level up! You are now '+LV[lvl(S.pts)][0]+' '+LV[lvl(S.pts)][2]),1800)}
-function best(txt){const t=new Set(tok(txt));let b=0,m=-1;TOP.forEach((p,i)=>{const s=tok(p.k).filter(w=>t.has(w)).length;if(s>m){m=s;b=i}});return b}
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=new Date().toLocaleDateString('de-DE');
+const EX={
+ p3:"Press 3 jams mostly when the hall is cold in the morning. First, switch the press off at the main switch and wait until the pressure gauge shows zero. Then open the side cover and check the hydraulic valve on the left. In my experience, 8 out of 10 times the valve is just stiff from the cold. Never put your hand in the feeder while the gauge is above zero. Clean the valve with the blue brush and move it by hand five times. Close the cover, switch the press on and run one empty cycle before you load material.",
+ cnc:"When the CNC is off by a tenth of a millimetre, it is almost always heat. First, let the machine run warm for twenty minutes. Then measure the reference part with the calibrated gauge, not the shop gauge. Never change the offsets while a program is running. The trick is to check the spindle temperature on screen page four. Enter the new offset and run the test part again."};
+const GEN=t=>`For ${t}, first check the status lights and the last error code on the panel. Then compare it with the logbook next to the machine. Never open the housing while the machine is under power. In my experience, the cause is usually the simplest part, so check cables and filters first. Fix the cause, run one test cycle and write the result in the logbook.`;
+let S,gid;
+const ROLES={klaus:"Klaus · Expert",monika:"Monika · Peer expert",lena:"Lena · Apprentice",vp:"VP Operations",cfo:"CFO",ceo:"CEO"};
+const SECS=["overview","capture","guides","risk","stats","rewards"];
+const JOB={klaus:"Senior maintenance expert",monika:"Welding & robotics expert",lena:"Apprentice technician",vp:"VP Operations",cfo:"Chief Financial Officer",ceo:"Chief Executive Officer"};
+const NAME={klaus:"Klaus Weber",monika:"Monika Fischer",lena:"Lena Schmidt",vp:"Petra Hoffmann",cfo:"Daniel Wagner",ceo:"Andrea Becker"};
+let KEYS={klaus:"KW-7731",monika:"MF-2048",lena:"LS-5190",vp:"VP-8842",cfo:"CF-3307",ceo:"CEO-1001"};
+const newKey=id=>id.slice(0,2).toUpperCase()+"-"+String(Math.floor(1000+Math.random()*9000));
+function fresh(){gid=2;S={role:"klaus",quiz:null,feed:[],helped:0,pts:{klaus:0,monika:120,lena:460},admins:{ceo:1},requests:[],me:{},courses:[{title:"Hall 3 basics",by:"Andrea Becker",ids:[1]}],jobs:{...JOB},reveal:false,redeemed:[],unlocked:{},exact:false,last:"–",
+ access:{overview:{klaus:1,monika:1,lena:1,vp:1,cfo:1,ceo:1},capture:{klaus:1,monika:1,lena:0,vp:0,cfo:0,ceo:1},guides:{klaus:1,monika:1,lena:1,vp:1,cfo:0,ceo:1},risk:{klaus:1,monika:1,lena:0,vp:1,cfo:1,ceo:1},stats:{klaus:0,monika:0,lena:0,vp:1,cfo:1,ceo:1},rewards:{klaus:1,monika:1,lena:1,vp:0,cfo:1,ceo:1},legacy:{klaus:1,monika:1,lena:1,vp:1,cfo:1,ceo:1}},
+ topics:[
+  {id:"p3",name:"Press 3 jams",area:"Hall 3",owner:"Klaus",knowers:1,months:6,imp:5},
+  {id:"cnc",name:"CNC calibration",area:"Hall 3",owner:"Klaus",knowers:1,months:6,imp:4},
+  {id:"weld",name:"Welding robot reset",area:"Hall 3",owner:"Monika",knowers:2,months:18,imp:4},
+  {id:"comp",name:"Compressor maintenance",area:"Hall 1",owner:"Jürgen",knowers:3,months:30,imp:3},
+  {id:"erp",name:"Spare parts ordering",area:"Office",owner:"Sabine",knowers:4,months:48,imp:2}],
+ guides:[{id:1,topic:"weld",title:"Welding robot reset",steps:["Release the emergency stop and wait for the yellow light.","Select 'Home position' on the panel.","Confirm twice, then restart the program."],warns:["Never stand inside the cell while the robot moves home."],tips:["If it fails twice, the door sensor is dirty. Wipe it first."],by:"Monika Fischer",date:"12.10.2026",approved:true,peer:true,helped:1,quiz:false,flagged:false,ai:80,learner:"used"}],
+ bounties:[{q:"Why do we warm up press 3 before the morning shift?",by:"Lena",topic:"p3",done:false},{q:"What do you check first when the CNC is 0.1 mm off?",by:"Tim",topic:"cnc",done:false}]}}
 
-/* ---------- capture ---------- */
-const setL=v=>{LIST=v;$('#mic').classList.toggle('rec',v);$('#mic').textContent=v?'⏹ Stop':'🎙️ Start talking'};
-function webspeech(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){toast('Live speech is not available here. Type, or load the demo transcript.');return}
-const r=new R();r.lang=$('#lang').value;r.continuous=true;r.interimResults=true;let fin=base;
-r.onresult=e=>{let it='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=t+' ';else it+=t}$('#tx').value=fin+it};
-r.onend=()=>setL(false);r.onerror=e=>{setL(false);toast('Mic: '+e.error)};try{r.start();REC=r;setL(true)}catch(e){toast('Mic could not start')}}
-function mic(){if(LIST){DICT?DICT.stop():REC&&REC.stop();return}
-base=$('#tx').value?$('#tx').value.trim()+' ':'';
-if(DICT){DICT.start().catch(e=>{if(e&&e.code=='not_granted')toast('Microphone not allowed');else webspeech()})}else webspeech()}
-function heur(tx,rel){const ss=tx.split(/(?<=[.!?])\s+/).map(s=>s.trim()).filter(Boolean);
-const W=/achtung|warnung|vorsicht|niemals|never|danger|gefahr|careful|warning|must not|lock/i,T=/tipp|tip|trick|usually|meist|always|immer|erfahrung/i;
-const warnings=ss.filter(s=>W.test(s));let tip=ss.filter(s=>T.test(s)&&!W.test(s)).pop()||ss[ss.length-1]||'';
-const steps=ss.filter(s=>!W.test(s)&&s!==tip).slice(0,6);
-rel.forEach(d=>{d.o.text.split(/(?<=[.!?])\s+/).filter(s=>W.test(s)).forEach(s=>warnings.push(s+' ('+d.o.title+')'))});
-return{steps:steps.length?steps:[tx.slice(0,200)],warnings:[...new Set(warnings)].slice(0,4),tip,docs:rel.map(d=>d.o.title)}}
-async function gen(){const tx=$('#tx').value.trim();if(!tx){toast('Speak or type something first');return}
-const b=$('#gen');b.disabled=true;$('#gs').textContent='Structuring…';
-const rel=rank(tx).filter(i=>i.k=='doc').slice(0,2);let g=null;
-if(SAMPLE){try{g=await SAMPLE.json('You are WissensErbe. Convert an expert’s spoken explanation into a structured work guide. Use ONLY the expert’s content for steps and tip (keep the tip in the expert’s own words, short). Use COMPANY DOCS only to add safety warnings. Reply with JSON only: {"steps":[3-6 short imperative strings],"warnings":[strings],"tip":"string","docs":["titles of docs used"]}.\nEXPERT TRANSCRIPT:\n'+tx+'\nCOMPANY DOCS:\n'+rel.map(d=>'['+d.o.title+'] '+d.o.text).join('\n'),{cache:false})}catch(e){g=null}}
-if(!g||!Array.isArray(g.steps)||!g.steps.length)g=heur(tx,rel);
-const ti=best(tx),id=Date.now();
-const G={id,expert:name(),topic:TOP[ti].n,ti,steps:g.steps.map(String),warnings:(g.warnings||[]).map(String),tip:String(g.tip||''),
-src:'Voice interview, '+new Date().toLocaleDateString()+(g.docs&&g.docs.length?' · docs: '+g.docs.join(', '):''),status:'draft',helped:0,wrong:0,qs:[],tx};
-S.guides.unshift(G);if(PEND){MEDIA[id]=PEND;PEND=null}S.last=id;
-b.disabled=false;$('#gs').textContent='';toast('Draft guide created. Needs expert approval.');rAll()}
+let nq=[],nbusy=false;
+const notify=t=>{nq.push(t);if(!nbusy)nextN()};
+function nextN(){const t=nq.shift();if(!t){nbusy=false;return}nbusy=true;$("noteTxt").textContent=t;$("note").classList.add("show");setTimeout(()=>{$("note").classList.remove("show");setTimeout(nextN,500)},2700)}
+const log=t=>{S.feed.unshift(t);S.last=t;if(S.feed.length>4)S.feed.pop()};
+const addPts=(who,n,why)=>{S.pts[who]+=n;log(`+${n} points ${who==="klaus"?"Klaus":who==="lena"?"Lena":"Monika"} · ${why}`)};
+const aiScore=g=>Math.min(100,20+Math.min(g.steps.length,4)*10+(g.warns.length?20:0)+(g.tips.length?20:0));
+const giverRisk=g=>Math.round((100-g.ai)*.5+(100-vOf(g))*.5);
+const takerRisk=g=>({none:100,used:50,failed:80,passed:0})[g.learner||"none"];
+const canSee=()=>true;
+const topic=id=>S.topics.find(t=>t.id===id);
+const fewS=k=>k<=1?5:k===2?4:k===3?3:k===4?2:1, soonS=m=>m<=6?5:m<=12?4:m<=24?3:m<=36?2:1;
+const prio=t=>{const p=fewS(t.knowers)*soonS(t.months)*t.imp;return p>=60?"Critical":p>=27?"High":"Normal"};
+const checks=g=>{const ok=!g.flagged;return[[g.src?`Matched to company document: ${g.src}`:"Captured by voice",true,20],["Approved by the expert",g.approved&&ok,30],["Confirmed by a peer",g.peer&&ok,20],[`Confirmed in use · ${Math.min(g.helped,2)} of 2`,g.helped>=2,15],["Knowledge check passed",g.quiz,15]]};
+const vOf=g=>checks(g).reduce((a,c)=>a+(c[1]?c[2]:0),0)+(g.helped===1?7:0);
+const verif=t=>{const gs=S.guides.filter(g=>g.topic===t.id);return gs.length?Math.max(...gs.map(vOf)):0};
+const col=r=>r>=60?"var(--red)":r>20?"var(--orange)":"var(--green)";
+const hallRisk=()=>{const h=S.topics.filter(t=>t.area==="Hall 3");return Math.round(h.reduce((a,t)=>a+100-verif(t),0)/h.length)};
 
-/* ---------- retrieval ---------- */
-function rank(q){const t=new Set(tok(q)),o=[];
-S.guides.forEach(g=>{const n=tok([g.topic,...g.steps,...g.warnings,g.tip,TOP[g.ti].k].join(' ')).filter(w=>t.has(w)).length;if(n)o.push({k:'guide',o:g,sc:n*(g.status=='verified'?3:1.5)})});
-S.docs.forEach(d=>{const n=tok(d.title+' '+d.text).filter(w=>t.has(w)).length;if(n)o.push({k:'doc',o:d,sc:n})});
-return o.sort((a,b)=>b.sc-a.sc).slice(0,4).sort((a,b)=>(a.k=='guide'?0:1)-(b.k=='guide'?0:1))}
-function gcard(g){const m=MEDIA[g.id],ex=S.role=='expert',v=g.status=='verified';
-return`<div class="card" data-id="${g.id}"><div class="row"><b>${esc(g.topic)}</b><span class="tag ${v?'ok':'dr'}">${v?'✓ Verified':'Draft, needs expert approval'}</span></div>
-<div class="mut">${esc(g.expert)} · ${esc(g.src)}</div><ol>${g.steps.map(s=>'<li>'+esc(s)+'</li>').join('')}</ol>
-${g.warnings.length?'<div class="warn">⚠️ '+g.warnings.map(esc).join('<br>⚠️ ')+'</div>':''}<div class="tip">💡 Expert tip: ${esc(g.tip)}</div>
-${m?(m.v?'<video controls src="'+m.u+'"></video>':'<img alt="" src="'+m.u+'">'):''}
-${!v?(ex?'<div class="acts"><select data-sel>'+TOP.map((t,i)=>'<option value="'+i+'"'+(i==g.ti?' selected':'')+'>'+esc(t.n)+'</option>').join('')+'</select><button class="btn pri" data-ap>✓ Approve</button></div>':'<div class="mut">Waiting for expert approval.</div>')
-:'<div class="acts"><button class="btn" data-fb="h">👍 Helped me ('+g.helped+')</button><button class="btn" data-fb="w">⚠️ Wrong or outdated ('+g.wrong+')</button><input type="text" class="qi" placeholder="Question about this guide…"><button class="btn" data-fb="q">❓ Question</button></div>'}
-${g.qs.length?'<div class="mut">Open questions: '+g.qs.map(esc).join(' · ')+'</div>':''}</div>`}
-const dcard=d=>`<div class="doc"><b>📄 ${esc(d.title)}</b><div>${esc(d.text.slice(0,220))}</div>${d.img?'<img alt="" src="'+d.img+'">':''}</div>`;
-async function ask(q){q=q.trim();if(!q)return;const L=$('#clog');$('#q').value='';
-L.insertAdjacentHTML('beforeend','<div class="bub u">'+esc(q)+'</div>');
-const el=document.createElement('div');el.className='bub b';el.textContent='…';L.appendChild(el);
-const hits=rank(q);let ans='';
-if(!hits.length){ans='I couldn’t find anything on this yet. I flagged it as a knowledge gap on the Risk Radar so an expert can fill it.';S.gaps.unshift(q);save();rRadarGaps()}
-else{const fb=()=>{const g=hits.find(h=>h.k=='guide');return g?g.o.expert+' says: '+g.o.steps.slice(0,3).join(' ')+' Tip: '+g.o.tip+(g.o.status=='verified'?' (✓ verified)':' (draft, not yet approved)'):hits[0].o.title+': '+hits[0].o.text};
-if(SAMPLE){try{const ctx=hits.map((h,i)=>h.k=='guide'?'[E'+(i+1)+'] EXPERT '+h.o.expert+' ('+h.o.status+') '+h.o.topic+'. Steps: '+h.o.steps.join(' ')+' Warnings: '+h.o.warnings.join(' ')+' Tip: '+h.o.tip:'[D'+(i+1)+'] DOC '+h.o.title+': '+h.o.text).join('\n');
-const r=await SAMPLE('You are WissensErbe, assistant for a new technician. Answer ONLY from the sources. Prioritise EXPERT sources over DOC sources and say so (e.g. “Klaus recommends…”). Mention if an expert source is only a draft. Always repeat safety warnings. Cite like [E1]. Max 110 words, same language as the question.\nSOURCES:\n'+ctx+'\nQUESTION: '+q,{cache:false,onText:({text})=>{el.textContent=text}});ans=r.text}catch(e){ans=fb()}}else ans=fb()}
-el.textContent=ans;
-if(hits.length)L.insertAdjacentHTML('beforeend',hits.map(h=>h.k=='guide'?gcard(h.o):dcard(h.o)).join(''));
-L.lastElementChild.scrollIntoView({block:'nearest'})}
+/* rings animate from their last value (or from 0 when a screen opens) */
+let last={};
+function ring(key,pct,color,size,w,txt){const r=(size-w)/2,c=+(2*Math.PI*r).toFixed(2),from=last[key]??0;last[key]=pct;
+ return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${pct}% verified"><g transform="rotate(-90 ${size/2} ${size/2})"><circle cx="${size/2}" cy="${size/2}" r="${r}" stroke-width="${w}" style="stroke:${color};opacity:.2"/><circle class="p" cx="${size/2}" cy="${size/2}" r="${r}" stroke-width="${w}" style="stroke:${color}" stroke-dasharray="${c}" stroke-dashoffset="${(c*(1-from/100)).toFixed(2)}" data-to="${(c*(1-pct/100)).toFixed(2)}"/></g>${txt?`<text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" style="fill:${txt};font-size:${Math.round(size/4.6)}px;font-weight:700">${pct}%</text>`:""}</svg>`}
+const flushRings=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll(".ring .p[data-to]").forEach(p=>{p.style.strokeDashoffset=p.dataset.to;p.removeAttribute("data-to")})));
+/* numbers count to their new value */
+const shown={};
+function count(el,key,to,suffix=""){const from=shown[key]??to;shown[key]=to;if(from===to){el.textContent=to+suffix;return}const t0=performance.now(),d=700;
+ const step=n=>{const k=Math.min(1,(n-t0)/d),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e)+suffix;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 
-/* ---------- renders ---------- */
-function rHead(){const i=lvl(S.pts);$('#lv').textContent=LV[i][2]+' '+LV[i][0]+' · '+S.pts+' pts'}
-function rCap(){$('#docs').innerHTML=S.docs.map(d=>'<div class="doc">📄 '+esc(d.title)+'</div>').join('');const g=S.guides.find(x=>x.id==S.last);$('#capOut').innerHTML=g?gcard(g):''}
-function rGuides(){const l=S.guides.filter(g=>S.role=='expert'||g.status=='verified');$('#glist').innerHTML=l.length?l.map(gcard).join(''):'<div class="card mut">No guides yet. Capture one as the expert (Capture tab).</div>'}
-function rGame(){const i=lvl(S.pts),nx=LV[i+1],pr=nx?(S.pts-LV[i][1])/(nx[1]-LV[i][1])*100:100;
-const bd=[['Hans W.',180],['Ingrid M.',95],[name(),S.pts]].sort((a,b)=>b[1]-a[1]);
-$('#game').innerHTML=`<div class="card"><h2>${LV[i][2]} ${LV[i][0]}</h2><div class="mut">${S.pts} impact points${nx?' · '+(nx[1]-S.pts)+' to '+nx[0]:' · max level'}</div><div class="bar"><i style="width:${pr}%"></i></div>
-<div class="lad">${LV.map((l,j)=>'<div class="'+(j==i?'on':'')+'">'+l[2]+'<br>'+l[0]+'<br><span class="mut">'+l[1]+'+</span></div>').join('')}</div></div>
-<div class="card"><b>How you earn points</b><div class="mut">Approved guide +50 · a colleague says “Helped me” +20 · thumbs-down never costs points, but two “wrong or outdated” flags send a guide back to review.</div></div>
-<div class="card"><b>Leaderboard</b>${bd.map((b,j)=>'<div class="row"><span>'+(j+1)+'. '+esc(b[0])+'</span><b>'+b[1]+'</b></div>').join('')}</div>
-<div class="card"><b>Activity</b>${S.log.length?S.log.map(l=>'<div class="row"><span>'+esc(l.why)+'</span><span class="mut">'+(l.n?'+'+l.n+' · ':'')+l.t+'</span></div>').join(''):'<div class="mut">Nothing yet.</div>'}</div>`}
-function buildRadar(){const o=TOP.map((t,i)=>i).sort((a,b)=>sc(TOP[b])-sc(TOP[a]));
-$('#radar').innerHTML='<div class="card"><b id="rp"></b><div class="bar"><i id="rb" style="width:0"></i></div><div class="mut">Score = few people know it (1-5) × leaving soon (1-5) × importance (1-5), max 125.</div></div><div class="grid">'+o.map(i=>{const t=TOP[i];return`<div class="tc r" id="tc${i}"><div class="sc">${sc(t)}</div><div style="flex:1"><b>${esc(t.n)}</b><div class="mut">few ${t.f}/5 × leaving ${t.l}/5 × important ${t.i}/5</div><div class="mut st"></div></div><button class="btn" data-go="${i}">Capture →</button></div>`}).join('')+'</div><div id="gaps"></div>';rRadarGaps()}
-function updRadar(){if(!$('#rp'))buildRadar();const tot=TOP.reduce((s,t)=>s+sc(t),0);let left=0;
-TOP.forEach((t,i)=>{const s=st(i);if(s!='g')left+=sc(t);const e=$('#tc'+i);e.className='tc '+s;e.querySelector('.st').textContent={r:'🔴 At risk, not captured',a:'🟡 Draft captured, needs approval',g:'🟢 Secured by verified expert guide'}[s]});
-const p=Math.round(100-left/tot*100);$('#rp').textContent=p+'% of knowledge risk secured';$('#rb').style.width=p+'%'}
-function rRadarGaps(){const e=$('#gaps');if(e)e.innerHTML=S.gaps.length?'<div class="card"><b>❓ Unanswered questions (knowledge gaps)</b>'+S.gaps.map(g=>'<div class="doc">'+esc(g)+'</div>').join('')+'</div>':''}
-function rBook(){const v=S.guides.filter(g=>g.status=='verified'),h=v.reduce((s,g)=>s+g.helped,0),sec=TOP.filter((t,i)=>st(i)=='g').length;
-$('#book').innerHTML=`<div class="card book"><h2>📖 Legacy Book · ${esc(name())}</h2><div class="mut">${v.length} verified guides · ${h} colleagues helped · ${sec}/${TOP.length} critical topics secured · ${S.pts} impact points</div>${S.fw?'<p style="font-family:Georgia,serif;white-space:pre-wrap">'+esc(S.fw)+'</p>':''}</div>`+
-(v.length?v.map(g=>'<div class="card"><b>'+esc(g.topic)+'</b> <span class="mut">· helped '+g.helped+'×</span><div class="tip">💡 “'+esc(g.tip)+'”</div></div>').join(''):'<div class="card mut">Approve a guide and it becomes part of the book.</div>')}
-async function fw(){const v=S.guides.filter(g=>g.status=='verified');if(!v.length){toast('Approve at least one guide first');return}
-const tips=v.map(g=>g.topic+': '+g.tip).join('\n');S.fw='…';rBook();let t='';
-if(SAMPLE){try{t=(await SAMPLE('Write a warm 70-word foreword (English) for the Legacy Book of the retiring expert '+name()+', summarising what he passes on. Base it only on these tips:\n'+tips,{cache:false})).text}catch(e){}}
-S.fw=t||'Dear colleagues, after many years at this plant, '+name()+' leaves behind more than machines that run: '+v.length+' verified guides and the hard-won tips inside them. Use them, question them, improve them.';rAll()}
-function rAll(){rHead();rCap();rGuides();rGame();updRadar();rBook();save()}
+function structure(text,t){
+ const sents=text.replace(/\s+/g," ").split(/(?<=[.!?])\s+/).map(s=>s.trim()).filter(s=>s.length>3);
+ const W=/\b(never|careful|danger|warning|do not|don't|vorsicht|achtung|niemals|nie)\b/i;
+ const T=/\b(in my experience|always|usually|trick|tip|secret|mostly|almost|meistens|immer|erfahrung)\b/i;
+ const steps=[],warns=[],tips=[];
+ sents.forEach(s=>{if(W.test(s))warns.push(s);else if(T.test(s))tips.push(s);else steps.push(s.replace(/^(first|then|next|after that|finally|zuerst|dann|danach),?\s*/i,"").replace(/^./,c=>c.toUpperCase()))});
+ const g={id:gid++,topic:t.id,title:t.name,steps,warns,tips,by:"Klaus Weber",date:today,approved:false,peer:false,helped:0,quiz:false,flagged:false,learner:"none"};g.ai=aiScore(g);return g}
+function makeQuiz(g){if(g.cq&&Array.isArray(g.cq.options))return{gid:g.id,q:String(g.cq.q),correct:String(g.cq.options[g.cq.answer|0]),opts:g.cq.options.map(String)};const correct=g.warns[0]||g.steps[0],q=g.warns.length?"Which is the safety rule for this job?":"What is the first step?";
+ const wrong=[...g.steps,...g.tips].filter(x=>x!==correct).slice(0,2);while(wrong.length<2)wrong.push(["Skip the check if you are in a hurry.","Restart without looking."][wrong.length]);
+ return{gid:g.id,q,correct,opts:[correct,...wrong].sort(()=>Math.random()-.5)}}
+function openSheet(){$("sheetQ").textContent=S.quiz.q;$("sheetOpts").innerHTML=S.quiz.opts.map((o,i)=>`<button class="opt" data-a="${i}">${esc(o)}</button>`).join("");$("sheet").classList.add("show");$("veil").classList.add("show")}
+function closeSheet(){$("sheet").classList.remove("show");$("veil").classList.remove("show")}
 
-/* ---------- events ---------- */
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-if(b.dataset.t){$$('#tabs button').forEach(x=>x.classList.toggle('on',x==b));$$('section').forEach(s=>s.classList.toggle('on',s.id=='v-'+b.dataset.t));return}
-if(b.dataset.r){S.role=b.dataset.r;$$('#role button').forEach(x=>x.classList.toggle('on',x==b));rAll();toast(S.role=='lena'?'Viewing as Lena: only verified guides are shown':'Viewing as Klaus (expert)');return}
-if(b.dataset.go!==undefined){$$('#tabs button')[0].click();toast('Topic: '+TOP[b.dataset.go].n+'. Tell us what you know.');return}
-const c=b.closest('.card'),g=c&&S.guides.find(x=>x.id==c.dataset.id);
-if('ap' in b.dataset&&g){g.status='verified';addPts(50,'Approved guide: '+g.topic);toast('✓ Verified! +50 impact points. Topic is now secured.');rAll()}
-else if(b.dataset.fb&&g){const f=b.dataset.fb;
-if(f=='h'){g.helped++;addPts(20,'Your tip on “'+g.topic+'” helped Lena');toast('🎉 Your tip just helped Lena! +20 pts')}
-else if(f=='w'){g.wrong++;if(g.wrong>=2){g.status='draft';note(0,'Guide “'+g.topic+'” flagged twice, back to review');toast('Flagged. The expert must review this guide again.')}else{note(0,'Lena flagged “'+g.topic+'” as wrong or outdated');toast('Thanks, flagged for expert review')}}
-else{const i=c.querySelector('.qi'),t=i.value.trim();if(!t){toast('Type your question first');return}g.qs.push(t);i.value='';note(0,'Lena asked on “'+g.topic+'”: '+t);toast('Question sent to '+g.expert)}
-rAll()}});
-document.addEventListener('change',e=>{if(e.target.matches('[data-sel]')){const g=S.guides.find(x=>x.id==e.target.closest('.card').dataset.id);if(g){g.ti=+e.target.value;g.topic=TOP[g.ti].n;rAll()}}});
-$('#mic').onclick=mic;$('#gen').onclick=gen;$('#ask').onclick=()=>ask($('#q').value);$('#fw').onclick=fw;
-$('#q').onkeydown=e=>{if(e.key=='Enter')ask($('#q').value)};$('#chips').onclick=e=>{if(e.target.matches('button'))ask(e.target.textContent)};
-$('#demo').onclick=()=>{$('#tx').value='Machine 7 gives a tolerance error E214 after about three hours, especially in summer. First check the coolant temperature, it must stay below 28 degrees. Then let the spindle warm up for five minutes at thirty percent speed before the next cycle. Never open the guard without locking out the main switch. My tip: if the grinding sound gets louder at high speed, the bearing is going, so replace it within two weeks.'};
-$('#md').onchange=e=>{const f=e.target.files[0];if(f){PEND={u:URL.createObjectURL(f),v:f.type.startsWith('video')};toast('Attached to the next guide: '+f.name)}};
-$('#up').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{S.docs.push({id:'u'+Date.now(),title:f.name,text:String(r.result).slice(0,6000)});toast('Document added and indexed');rAll()};r.readAsText(f)};
-rAll();
-if(window.claude&&claude.use){claude.use('sample').then(s=>{SAMPLE=s}).catch(()=>{});
-claude.use('dictation').then(d=>{DICT=d;if(d){const ta=$('#tx');d.onPartial(({text})=>{ta.value=base+text});d.onFinal(({text})=>{base+=text+' ';ta.value=base});d.onState(({state})=>setL(state=='listening'))}}).catch(()=>{})}
-</script></body></html>
+function guideHTML(g,i){const t=topic(g.topic),v=vOf(g),r=100-v;let act="";
+ if(S.role==="klaus"&&(g.by==="Klaus Weber"||(g.src&&topic(g.topic).owner==="Klaus"))&&(!g.approved||g.flagged))act=`<button class="btn" data-ok="${g.id}">${g.flagged?"Correct and approve":`Approve · AI rates it ${g.ai} points`}</button>`;
+ if(S.role==="monika"&&g.approved&&!g.peer&&!g.flagged&&g.by!=="Monika Fischer")act=`<button class="btn" data-peer="${g.id}">Confirm as peer</button>`;
+ if(S.role==="lena"&&g.approved&&!g.flagged)act=`<button class="btn go" data-help="${g.id}">This helped</button>${g.quiz?"":`<button class="btn" data-quiz="${g.id}">Check my knowledge</button>`}<button class="btn soft" data-q="${g.id}">Ask a question</button><button class="btn warn" data-wrong="${g.id}">Report outdated</button>`;
+ if(!act)act=`<span class="sub" style="margin:0;font-size:13px">${S.role==="lena"&&!g.approved?"Available once the expert approves it.":g.flagged?"Waiting for the expert to correct it.":"Switch view: Klaus approves, Monika confirms, Lena uses."}</span>`;
+ return `<article class="card gcard st" id="g-${g.id}" style="--i:${i+1}"><div class="gtop">${ring("g"+g.id,v,col(r),70,8,"var(--ink)")}<div style="flex:1"><h2>${esc(g.title)}</h2><small>${esc(t.area)} · ${esc(g.by)} · ${esc(g.date)}${g.model?" · "+esc(g.model):""}</small><br><span class="pill" style="color:${col(r)};background:color-mix(in srgb,${col(r)} 14%,transparent)">${r}% risk${g.flagged?" · reported outdated":""}</span></div></div>
+ <div class="vgrid"><div>${g.steps.length?`<ol class="steps">${g.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>`:""}
+ ${g.warns.map(w=>`<div class="call w"><b>⚠︎</b><span>${esc(w)}</span></div>`).join("")}${g.tips.map(w=>`<div class="call t"><b>Tip</b><span>${esc(w)}</span></div>`).join("")}</div>
+ <div><div class="lab" style="margin-top:16px">VERIFICATION</div><div class="card" style="box-shadow:none;background:var(--card2)">${checks(g).map(c=>`<div class="cell"><span class="chk ${c[1]?"ok":""}">${c[1]?"✓":""}</span><div class="t" style="font-size:13.5px">${esc(c[0])}</div><small style="color:var(--ink2)">${c[2]}%</small></div>`).join("")}</div>
+ <p class="sub" style="font-size:12px;margin:8px 2px 0">Built only from the expert's own words.</p></div></div>
+ ${g.pdf?`<div class="files"><button class="fchip" data-doc="${g.id}"><span class="pdfi">PDF</span><span><b>${esc(g.pdf.name)}</b><small>${vOf(g)>=100?"Verified · stamped":"Stored · verification pending ("+vOf(g)+"%)"}</small></span></button>${g.audio?`<span class="fchip"><span class="pdfi" style="background:var(--pink)">${g.audio.video?"VID":"REC"}</span><span><b>${esc(g.audio.name)}</b><small>${fmt(g.audio.dur||0)} · original recording</small></span></span>`:""}</div>`:""}
+ <div class="meters"><div class="meter"><small>Giver risk · source reliability (AI score ${g.ai}/100)</small><b style="color:${col(giverRisk(g))}">${giverRisk(g)}%</b></div><div class="meter"><small>Taker risk · has the learner understood it?</small><b style="color:${col(takerRisk(g))}">${takerRisk(g)}%</b></div></div>
+ <div class="btns">${act}</div></article>`}
+
+function render(){
+ const hr=hallRisk();
+ $("ovRing").innerHTML=ring("ov",100-hr,"#fff",128,14,"#fff");count($("ovRisk"),"ov",hr,"%");
+ $("ovTxt").textContent=`${100-hr}% of Hall 3 knowledge is verified. Klaus retires in 6 months.`;
+ count($("sideRisk"),"side",hr,"%");$("mbRisk").textContent=`Hall 3 risk ${hr}%`;$("mbDot").style.background=col(hr);
+ const sel=$("topicSel").value;$("topicSel").innerHTML=S.topics.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join("");if(sel)$("topicSel").value=sel;
+ $("bounties").innerHTML=S.bounties.map((b,i)=>`<div class="cell nl"><div class="t">${esc(b.q)}<small>${esc(b.by)}${b.done?" · answered":""}</small></div>${!b.done&&S.role==="klaus"?`<button class="btn soft" style="min-height:32px" data-ans="${i}">Answer</button>`:b.done?'<span class="chk ok">✓</span>':""}</div>`).join("");
+ $("feed").innerHTML=S.feed.map(f=>`<div class="cell nl"><div class="t" style="font-size:13.5px">${esc(f)}</div></div>`).join("")||'<div class="cell nl"><div class="t" style="color:var(--ink2)">No activity yet</div></div>';
+ $("guideList").innerHTML=[...S.guides].reverse().map(guideHTML).join("");
+ const crit=S.topics.filter(t=>prio(t)==="Critical"&&verif(t)<100).length,sec=S.topics.filter(t=>verif(t)>=100).length;
+ $("rtiles").innerHTML=`<div class="tile" style="background:linear-gradient(150deg,#ff7a8a,#ff4757)"><b>${crit}</b><span>critical topics open</span></div><div class="tile" style="background:linear-gradient(150deg,#9b7bff,#5a3cff)"><b>${hr}%</b><span>Hall 3 risk</span></div><div class="tile" style="background:linear-gradient(150deg,#4fe0a6,#12a874)"><b>${sec}</b><span>topics fully secured</span></div>`;
+ $("topics").innerHTML=S.topics.map(t=>{const v=verif(t),r=100-v;return `<div class="cell">${ring("t"+t.id,v,col(r),36,5)}<div class="t">${esc(t.name)}<small>${esc(t.area)} · ${esc(t.owner)} · ${prio(t)} priority</small></div><div class="bar"><i style="width:${v}%;background:${col(r)}"></i></div><b style="color:${col(r)};width:52px;text-align:right;font-variant-numeric:tabular-nums">${r}%</b></div>`}).join("");
+ S.guides.forEach(g=>{if(g.pdf&&(vOf(g)>=100)!==g.pdf.verified)refreshPdf(g)});renderExtra();renderCourses();renderOverview();setRole();flushRings()}
+
+function setRole(){const bs=[...document.querySelectorAll(".seg button")];bs.forEach(b=>b.setAttribute("aria-pressed",b.dataset.role===S.role));
+ const a=bs.find(b=>b.dataset.role===S.role);if(a&&a.offsetWidth){$("knob").style.left=a.offsetLeft+"px";$("knob").style.width=a.offsetWidth+"px"}}
+
+const V=["overview","capture","guides","risk","stats","rewards","locked"],NAMES={overview:"Overview",capture:"Capture",guides:"Guides",risk:"Risk",stats:"Stats",rewards:"Rewards",legacy:"Legacy",locked:"No access"};
+let cur=null;
+function route(){const v=(location.hash||"#overview").slice(1);let want=SECS.includes(v)?v:"overview";const ok=canSee(want)?want:"locked";$("lockTxt").textContent=`${ROLES[S.role]} cannot open ${NAMES[want]}. Access is granted by the CEO, who has absolute access.`;const key=ok+S.role;if(key===cur)return;cur=key;
+ last={};V.forEach(k=>{$("v-"+k).classList.toggle("on",k===ok);$("v-"+k).classList.remove("enter")});
+ const sec=$("v-"+ok);void sec.offsetWidth;sec.classList.add("enter");clearTimeout(route.t);route.t=setTimeout(()=>sec.classList.remove("enter"),1200);
+ $("wtitle").textContent=NAMES[ok];document.querySelectorAll(".side a,.dock a").forEach(a=>{a.style.opacity=canSee(a.getAttribute("href").slice(1))?"":".4";if(a.getAttribute("href")==="#"+want)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ $("content").scrollTop=0;render()}
+window.addEventListener("hashchange",route);const go=h=>{location.hash=h;route()};
+
+$("example").onclick=()=>{const id=$("topicSel").value;$("tx").value=EX[id]||GEN(topic(id).name.toLowerCase())};
+$("make").onclick=()=>{if(S.role!=="klaus"){notify("Switch to Klaus to record knowledge.");return}const text=$("tx").value.trim();if(text.length<20){notify("Record or type a little more first.");return}
+ const m=MODELS[$("model").value],t=topic($("topicSel").value),clip=pending;pending=null;showClip();notify(`${m.n} is structuring the guide…`);setTimeout(()=>{const g=structure(text,t);g.raw=text;if(clip)g.audio={url:clip.url,name:clip.name,dur:clip.dur,video:clip.video};g.ai=Math.max(0,Math.min(100,g.ai+m.bonus));g.model=m.n;g.pdf=makePdf(g);S.guides.push(g);log(`Guide drafted by ${m.n} · ${t.name}`);$("tx").value="";go("guides");notify(`Stored as PDF “${g.pdf.name}”. Verification pending.`)},m.t)};
+$("mReset").onclick=()=>{closeMenus();const keep=S.role;fresh();S.role=keep;showW(false);for(const k in shown)delete shown[k];cur=null;go("overview");route()};
+$("sheetX").onclick=()=>{S.quiz=null;closeSheet()};$("veil").onclick=()=>{S.quiz=null;closeSheet()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&S.quiz){S.quiz=null;closeSheet()}});
+const fullCheck=g=>{if(vOf(g)>=100)notify(`${g.title} is fully verified. Risk 0%.`)};
+
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset,G=id=>S.guides.find(x=>x.id==id);
+ if(d.buy){const it=SHOP[d.buy],who=S.role==="klaus"?"klaus":S.role==="monika"?"monika":"lena";if(S.pts[who]<it[1]){notify("Not enough points yet.");return}S.pts[who]-=it[1];S.redeemed.push({who,item:it[0],pts:it[1],eur:it[2]});log(`${who==="lena"?"Lena":who==="klaus"?"Klaus":"Monika"} redeemed · ${it[0]}`);render();notify(`Redeemed: ${it[0]}. HR has been notified.`);return}
+ if(d.adm){if(S.role!=="ceo"||d.adm==="ceo")return;S.admins[d.adm]=S.admins[d.adm]?0:1;log(`CEO ${S.admins[d.adm]?"approved":"removed"} admin mode · ${NAME[d.adm]}`);render();return}
+ if(d.regen){KEYS[d.regen]=newKey(d.regen);log(`New passkey issued · ${NAME[d.regen]}`);render();notify(`New passkey for ${NAME[d.regen]}: ${KEYS[d.regen]}. The old one no longer works.`);return}
+ if(d.promo){const sel=document.getElementById("job-"+d.promo),v=sel.value.trim();if(!v)return;S.jobs[d.promo]=v;KEYS[d.promo]=newKey(d.promo);log(`Job changed · ${NAME[d.promo]} → ${v}`);render();notify(`${NAME[d.promo]} is now ${v}. New entrance passkey: ${KEYS[d.promo]}.`);return}
+ if(d.grant){const q=S.requests.find(x=>x.from===d.grant&&!x.done);q.done=1;S.admins[d.grant]=1;log(`${NAME[S.role]} approved admin mode · ${NAME[d.grant]}`);render();notify(`Admin mode approved for ${NAME[d.grant]}.`);return}
+ if(d.deny){const q=S.requests.find(x=>x.from===d.deny&&!x.done);q.done=1;log(`${NAME[S.role]} declined admin mode · ${NAME[d.deny]}`);render();notify("Request declined.");return}
+ if(d.menu){const m=$("m-"+d.menu),open=m.classList.contains("hide");closeMenus();if(open){if(d.menu==="prof")renderProf();m.classList.remove("hide")}e.stopPropagation();return}
+ if(d.mode){setMode(d.mode);return}
+ if(d.wall){setWall(d.wall);return}
+ if(d.model){$("model").value=d.model;$("mName").textContent="Model "+d.model;document.querySelectorAll("[data-model]").forEach(x=>x.classList.toggle("on",x.dataset.model===d.model));closeMenus();notify(`${MODELS[d.model].n} selected.`);return}
+ if(b.id==="saveProf"){const f=["phone","dept","skills","about"];f.forEach(k=>{S.me[S.role]=S.me[S.role]||{};S.me[S.role][k]=$("p-"+k).value});log(`Profile update sent · ${NAME[S.role]}`);closeMenus();notify("Your update was sent to HR. It appears in the company directory once confirmed.");return}
+ if(b.id==="profAdmin"){closeMenus();$("adminBtn").click();return}
+ if(d.cm){cmode=d.cm;render();return}
+ if(b.id==="runCode"){runCode();return}
+ if(b.id==="mkCourse"){const ti=$("cTitle").value.trim(),ids=[...document.querySelectorAll(".cPick:checked")].map(x=>+x.value);if(!ti||!ids.length){notify("Add a title and at least one lesson.");return}S.courses.push({title:ti,by:NAME[S.role],ids});log(`Course created · ${ti}`);go("guides");notify(`Course "${ti}" created with ${ids.length} lessons.`);return}
+ if(d.lockreq){log(`Access requested · ${d.lockreq}`);notify(`🔒 "${d.lockreq}" is locked. Your request went to an admin for approval.`);return}
+ if(b.id==="reveal"){S.reveal=!S.reveal;render();return}
+ if(b.id==="addDoc"){const ti=$("aTitle").value.trim(),tx=$("aText").value.trim(),src=$("aSrc").value.trim(),t=topic($("aTopic").value);if(!ti||tx.length<20||!src){notify("Add a title, the information, and the source document.");return}
+  const g=structure(tx,t);g.title=ti;g.by="Admin · "+NAME[S.role];g.src=src;S.guides.push(g);log(`Admin added information · ${ti}`);go("guides");notify("Added. It must now be approved by the expert and confirmed by a peer.");return}
+ if(d.res){$("sres").classList.add("hide");$("q").value="";const [k,id]=d.res.split("|");if(k==="g"){go("guides");setTimeout(()=>{const el=document.getElementById("g-"+id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})},350)}else go("risk");return}
+ if(d.ok){const g=G(d.ok),fix=g.flagged;if(!fix&&!g.approved)addPts("klaus",g.ai,`AI rated "${g.title}" ${g.ai}/100`);g.approved=true;g.flagged=false;log(`${fix?"Corrected":"Approved"} by Klaus · ${g.title}`);render();notify(fix?"Corrected and approved.":"Approved. Next, a peer confirms it.");fullCheck(g)}
+ if(d.peer){const g=G(d.peer);g.peer=true;if(g.by==="Klaus Weber")addPts("klaus",20,"peer confirmed");log(`Confirmed by Monika · ${g.title}`);render();notify("Confirmed by a second expert.");fullCheck(g)}
+ if(d.help){const g=G(d.help);g.helped++;if(g.learner!=="passed")g.learner="used";if(g.by==="Klaus Weber"){S.helped++;addPts("klaus",10,"guide helped Lena")}log(`Lena used · ${g.title}`);render();notify(g.by==="Klaus Weber"?"Klaus, your guide just helped Lena.":"Thanks. The author has been told.");fullCheck(g)}
+ if(d.wrong){const g=G(d.wrong);g.flagged=true;log(`Reported outdated · ${g.title}`);render();notify("Reported. The expert will correct it.")}
+ if(d.quiz){S.quiz=makeQuiz(G(d.quiz));openSheet()}
+ if(d.a!==undefined&&S.quiz){const q=S.quiz,g=G(q.gid);S.quiz=null;closeSheet();if(q.opts[d.a]===q.correct){g.quiz=true;g.learner="passed";addPts("lena",50,"knowledge check passed");log(`Knowledge check passed · ${g.title}`);render();notify("Correct. Knowledge transferred.");fullCheck(g)}else{g.learner="failed";log(`Knowledge check missed · ${g.title}`);render();notify("Not quite. Many misses tell the expert the guide needs work.")}}
+ if(d.q){const g=G(d.q);S.bounties.push({q:`Question about ${g.title}`,by:"Lena",topic:g.topic,done:false});log("Lena asked a question");render();notify("Question sent to the expert.")}
+ if(d.ans){const q=S.bounties[d.ans];q.done=true;$("topicSel").value=q.topic;log(`Klaus answered · ${q.q}`);render();notify("Answered. Record it as a guide so everyone can find it.")}});
+
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,mr=null,stream=null,chunks=[],on=false,t0=0,pending=null;
+const setRec=x=>{on=x;widgetRec(x);$("mic").classList.toggle("on",x);$("wave").classList.toggle("on",x);$("micState").textContent=x?"Recording… tap to stop":"Tap to record"};
+const fmt=sec=>Math.floor(sec/60)+":"+String(Math.round(sec%60)).padStart(2,"0");
+function showClip(){if(!pending){$("clip").classList.add("hide");return}$("clip").classList.remove("hide");
+ $("clip").innerHTML=`<div class="cliph"><b>${pending.video?"🎬":"🎙"} ${esc(pending.name)}</b><span>${fmt(pending.dur||0)} · ready to store</span></div>${pending.video?`<video controls src="${pending.url}" style="width:100%;border-radius:10px"></video>`:`<audio controls src="${pending.url}" style="width:100%"></audio>`}<button class="wx" id="clipX">Discard</button>`}
+function stopAll(){try{rec&&rec.stop()}catch(e){}try{mr&&mr.state!=="inactive"&&mr.stop()}catch(e){}}
+$("mic").onclick=async()=>{
+ if(on){stopAll();return}
+ let audioOk=false;
+ try{stream=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];mr=new MediaRecorder(stream);
+  mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  mr.onstop=()=>{stream.getTracks().forEach(t=>t.stop());const blob=new Blob(chunks,{type:mr.mimeType||"audio/webm"});const dur=(Date.now()-t0)/1000;
+   pending={blob,url:URL.createObjectURL(blob),name:"Recording "+new Date().toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"}),dur,video:false};showClip();setRec(false);$("micMsg").textContent="Saved. Check the transcript, then create the guide."};
+  mr.start();audioOk=true}catch(e){audioOk=false}
+ if(SR){try{rec=new SR();rec.lang=$("lang").value;rec.continuous=true;rec.interimResults=true;const base=$("tx").value?$("tx").value+" ":"";
+  rec.onresult=ev=>{let x="";for(const r of ev.results)x+=r[0].transcript+" ";$("tx").value=base+x.trim()};
+  rec.onerror=()=>{};rec.onend=()=>{if(!audioOk)setRec(false)};rec.start()}catch(e){rec=null}}
+ if(!audioOk&&!rec){$("micMsg").textContent="The microphone is blocked in this view. Attach a recording file below, or open the downloaded file in Chrome.";return}
+ t0=Date.now();setRec(true);$("micMsg").textContent=audioOk?"Recording audio"+(rec?" and transcribing live.":". Type or dictate the transcript below."):"Transcribing live (audio storage not available here)."};
+$("aFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const url=URL.createObjectURL(f);pending={blob:f,url,name:f.name,dur:0,video:f.type.startsWith("video")};showClip();
+ const m=document.createElement(pending.video?"video":"audio");m.preload="metadata";m.src=url;m.onloadedmetadata=()=>{pending.dur=isFinite(m.duration)?m.duration:0;showClip()};$("micMsg").textContent="File attached. Add the transcript, then create the guide."};
+document.addEventListener("click",e=>{if(e.target.id==="clipX"){pending=null;showClip()}});
+
+/* --- tiny PDF writer: text pages, Helvetica --- */
+function pdfText(x){return String(x).replace(/[“”„]/g,'"').replace(/[‘’]/g,"'").replace(/[–—]/g,"-").replace(/…/g,"...").replace(/⚠︎?/g,"!").replace(/[\\()]/g,m=>"\\"+m).replace(/[^\x20-\xff]/g,"")}
+function wrap(t,n){const out=[];String(t).split("\n").forEach(par=>{let line="";par.split(" ").forEach(w=>{if((line+" "+w).trim().length>n){out.push(line.trim());line=w}else line+=" "+w});out.push(line.trim())});return out}
+function makePdf(g){const t=topic(g.topic),v=vOf(g),ok=v>=100,L=[];
+ const add=(txt,size=11,gap=15,bold=false)=>wrap(txt,size>13?60:92).forEach(l=>L.push({l,size,gap,bold}));
+ add("WissensErbe - Verified Knowledge Record",18,26,true);
+ add(ok?"STATUS: VERIFIED - risk 0%":`STATUS: VERIFICATION PENDING - ${v}% verified, ${100-v}% risk`,11,18,true);
+ add(`Guide: ${g.title}`,13,20,true);add(`Topic: ${t.name} (${t.area}) · Expert: ${g.by} · Recorded: ${g.date}${g.model?" · Drafted by "+g.model:""}`);
+ if(g.audio)add(`Source recording: ${g.audio.name} (${fmt(g.audio.dur||0)})`);
+ if(g.src)add(`Source document: ${g.src}`);
+ L.push({l:"",size:11,gap:10});add("Steps",13,20,true);g.steps.forEach((x,i)=>add(`${i+1}. ${x}`));
+ if(g.warns.length){L.push({l:"",size:11,gap:8});add("Safety",13,20,true);g.warns.forEach(x=>add("! "+x))}
+ if(g.tips.length){L.push({l:"",size:11,gap:8});add("Expert tips",13,20,true);g.tips.forEach(x=>add("- "+x))}
+ L.push({l:"",size:11,gap:10});add("Verification",13,20,true);checks(g).forEach(c=>add(`[${c[1]?"x":" "}] ${c[0]} (${c[2]}%)`));
+ L.push({l:"",size:11,gap:10});add("Original transcript",13,20,true);add(g.raw||"(not available)",10,13);
+ add(`Generated ${new Date().toLocaleString("de-DE")} · Built only from the expert's own words.`,9,14);
+ const pages=[];let cur=[],y=800;L.forEach(o=>{if(y-o.gap<50){pages.push(cur);cur=[];y=800}y-=o.gap;cur.push({...o,y})});pages.push(cur);
+ const objs=[];const add2=x=>{objs.push(x);return objs.length};
+ add2("<< /Type /Catalog /Pages 2 0 R >>");add2("");add2("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");add2("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
+ const kids=[];pages.forEach((pg,pi)=>{let c="";if(pi===0&&ok)c+="0.13 0.77 0.48 rg 400 790 150 26 re f 1 1 1 rg BT /F2 13 Tf 425 798 Td (VERIFIED) Tj ET 0 0 0 rg\n";
+  pg.forEach(o=>{if(o.l)c+=`BT /${o.bold?"F2":"F1"} ${o.size} Tf 50 ${o.y} Td (${pdfText(o.l)}) Tj ET\n`});
+  const cid=add2(`<< /Length ${c.length} >>\nstream\n${c}endstream`);kids.push(add2(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${cid} 0 R >>`))});
+ objs[1]=`<< /Type /Pages /Kids [${kids.map(k=>k+" 0 R").join(" ")}] /Count ${kids.length} >>`;
+ let out="%PDF-1.4\n";const off=[];objs.forEach((o,i)=>{off.push(out.length);out+=`${i+1} 0 obj\n${o}\nendobj\n`});
+ const xo=out.length;out+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+off.map(o=>String(o).padStart(10,"0")+" 00000 n \n").join("")+`trailer\n<< /Size ${objs.length+1} /Root 1 0 R >>\nstartxref\n${xo}\n%%EOF`;
+ const bytes=new Uint8Array(out.length);for(let i=0;i<out.length;i++)bytes[i]=out.charCodeAt(i)&255;
+ return{name:`WissensErbe_${g.title.replace(/[^A-Za-z0-9]+/g,"_")}_${new Date().toISOString().slice(0,10)}.pdf`,url:URL.createObjectURL(new Blob([bytes],{type:"application/pdf"})),pages:pages.length,verified:ok}}
+function refreshPdf(g){if(!g.pdf)return;const nowOk=vOf(g)>=100;if(nowOk!==g.pdf.verified||g.pdfDirty){try{URL.revokeObjectURL(g.pdf.url)}catch(e){}g.pdf=makePdf(g);g.pdfDirty=false;if(nowOk)notify(`PDF updated: “${g.title}” is now stamped VERIFIED.`)}}
+function openDoc(g){refreshPdf(g);const t=topic(g.topic),v=vOf(g);
+ $("docv").innerHTML=`<div class="paper"><div class="ph"><span class="nlogo" style="width:30px;height:30px">${document.querySelector(".mlogo").innerHTML}</span><div><b>WissensErbe · Knowledge Record</b><small>${esc(g.pdf.name)} · ${g.pdf.pages} page${g.pdf.pages>1?"s":""}</small></div><span class="stamp ${v>=100?"ok":""}">${v>=100?"VERIFIED":"PENDING "+v+"%"}</span></div>
+ <h2>${esc(g.title)}</h2><p class="pm">${esc(t.name)} · ${esc(t.area)} · ${esc(g.by)} · ${esc(g.date)}${g.model?" · "+esc(g.model):""}</p>
+ ${g.audio?`<p class="pm">Source recording: ${esc(g.audio.name)} (${fmt(g.audio.dur||0)})</p>${g.audio.video?`<video controls src="${g.audio.url}" style="width:100%;border-radius:8px"></video>`:`<audio controls src="${g.audio.url}" style="width:100%"></audio>`}`:""}
+ <h3>Steps</h3><ol>${g.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>${g.warns.length?`<h3>Safety</h3>${g.warns.map(x=>`<p>⚠︎ ${esc(x)}</p>`).join("")}`:""}${g.tips.length?`<h3>Expert tips</h3>${g.tips.map(x=>`<p>– ${esc(x)}</p>`).join("")}`:""}
+ <h3>Verification</h3>${checks(g).map(c=>`<p>${c[1]?"☑":"☐"} ${esc(c[0])} · ${c[2]}%</p>`).join("")}
+ ${g.raw?`<h3>Original transcript</h3><p class="pm">${esc(g.raw)}</p>`:""}</div>
+ <div class="btns" style="justify-content:flex-end"><a class="btn soft" href="${g.pdf.url}" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="${g.pdf.url}" download="${esc(g.pdf.name)}">Download PDF</a><button class="btn soft" id="docX">Close</button></div>
+ <p class="sub" style="font-size:12px;margin:8px 0 0;text-align:right">If download is blocked in this view, use the downloaded app file in Chrome.</p>`;
+ $("docv").classList.add("show");$("veil").classList.add("show")}
+const closeDoc=()=>{$("docv").classList.remove("show");$("veil").classList.remove("show")};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-doc]");if(b){const g=S.guides.find(x=>x.id==b.dataset.doc);if(g)openDoc(g)}if(e.target.id==="docX")closeDoc()});
+$("veil").addEventListener("click",closeDoc);
+
+
+const SHOP={lunch:["Lunch voucher",100,10],donate:["Donation to a charity of your choice",150,15],train:["Training course budget",300,30],day:["Extra day off",500,250]};
+const EUR_H=8000,HRS={p3:6,cnc:10,weld:4,comp:3,erp:1};
+const eur=n=>n.toLocaleString("de-DE")+" €";
+function bars(rows){return rows.map(r=>`<div class="hbar"><span>${esc(r[0])}</span><div class="bar"><i style="width:${r[1]}%;background:${r[2]}"></i></div><b style="color:${r[2]}">${r[1]}%</b></div>`).join("")}
+function donut(parts,size=170,w=26){const r=(size-w)/2,c=2*Math.PI*r;let off=0;const tot=parts.reduce((a,p)=>a+p[1],0)||1;
+ return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="Verification share"><g transform="rotate(-90 ${size/2} ${size/2})">${parts.map(p=>{const l=c*p[1]/tot,el=`<circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${p[2]}" stroke-width="${w}" stroke-dasharray="${l} ${c-l}" stroke-dashoffset="${-off}" style="transition:all .9s"/>`;off+=l;return el}).join("")}</g><text x="50%" y="48%" text-anchor="middle" dominant-baseline="central" style="fill:var(--ink);font-size:30px;font-weight:700">${Math.round(parts[0][1]/tot*100)}%</text><text x="50%" y="64%" text-anchor="middle" style="fill:var(--ink2);font-size:12px">verified</text></svg>`}
+function renderExtra(){
+ const mine=S.requests.filter(q=>q.to===S.role&&!q.done);$("reqs").innerHTML=mine.length?`<div class="card" style="margin-bottom:16px"><div style="padding:12px 14px 4px"><b>Admin approval requests</b><p class="sub" style="font-size:12.5px;margin:2px 0 6px">You approve admin mode for the people who report directly to you.</p></div>${mine.map((q,i)=>`<div class="req"><span class="av2">${NAME[q.from].split(" ").map(x=>x[0]).join("")}</span><div style="flex:1"><b>${esc(NAME[q.from])}</b><small style="display:block;color:var(--ink2)">${esc(S.jobs[q.from])}</small></div><button class="btn soft" style="min-height:32px" data-deny="${q.from}">Decline</button><button class="btn" style="min-height:32px" data-grant="${q.from}">Approve</button></div>`).join("")}</div>`:"";
+ const ts=S.topics.map(t=>({t,v:verif(t),r:100-verif(t)})),avg=Math.round(ts.reduce((a,x)=>a+x.v,0)/ts.length);
+ const exposure=ts.reduce((a,x)=>a+Math.round(x.r/100*HRS[x.t.id]*EUR_H),0);
+ const pending=S.guides.filter(g=>!g.approved||g.flagged).length,red=S.redeemed.reduce((a,x)=>a+x.eur,0);
+ const lvl={vp:"Operations level: risk per topic and what is waiting for approval.",cfo:"Finance level: cost exposure from unverified knowledge and reward spending.",ceo:"Company level: everything.",klaus:"Expert level: your contributions and the risk on your topics.",monika:"Peer level: what you verified and what is waiting.",lena:"Learner level: your progress and what to learn next."}[S.role]+" Every figure comes from the company's documented records.";
+ $("statsSub").textContent=lvl;
+ const T={risk:[`${hallRisk()}%`,"Hall 3 risk","#9b7bff,#5a3cff"],ver:[`${avg}%`,"company knowledge verified","#4fe0a6,#12a874"],pend:[pending,"guides waiting for approval","#ffbe55,#ff8a1f"],exp:[eur(exposure),"downtime cost at risk (one incident per topic)","#ff7a8a,#ff4757"],rew:[eur(red),"spent on rewards","#ff9be0,#d84fff"],ppl:[S.guides.length,"guides in the system","#5fd0ff,#1f8fff"]};
+ T.mine=[S.guides.filter(g=>g.by==="Klaus Weber"&&g.approved).length,"of your guides approved","#6aa2ff,#3a5bff"];T.help=[S.helped,"times your knowledge helped","#4fe0a6,#12a874"];T.pts=[S.pts[S.role]??0,"your points","#ff9be0,#d84fff"];T.peer=[S.guides.filter(g=>g.peer).length,"guides you confirmed","#6aa2ff,#3a5bff"];T.learn=[S.guides.filter(g=>g.quiz).length,"knowledge checks passed","#4fe0a6,#12a874"];T.open=[S.guides.filter(g=>g.approved&&!g.quiz).length,"guides still to learn","#ffbe55,#ff8a1f"];
+ const pick={vp:["risk","ver","pend","ppl"],cfo:["exp","rew","ver","risk"],ceo:["risk","ver","exp","rew","pend"],klaus:["mine","help","pts","risk"],monika:["peer","pts","ver","pend"],lena:["learn","open","pts","ver"]}[S.role];
+ $("sTiles").innerHTML=pick.map(k=>`<div class="tile" style="background:linear-gradient(150deg,${T[k][2]})"><b>${esc(T[k][0])}</b><span>${esc(T[k][1])}</span></div>`).join("");
+ $("cRisk").innerHTML=bars(ts.map(x=>[x.t.name,x.r,col(x.r)]));
+ const full=ts.filter(x=>x.v>=100).length,part=ts.filter(x=>x.v>0&&x.v<100).length,none=ts.filter(x=>x.v===0).length;
+ $("cDonut").innerHTML=donut([["Verified",avg,"var(--green)"],["Open",100-avg,"rgba(140,130,170,.25)"]]);
+ $("cLegend").innerHTML=`<span class="chip">${full} fully verified</span><span class="chip">${part} in progress</span><span class="chip">${none} not captured</span>`;
+ const boxes={vp:`<div class="lab" style="margin-top:0">WAITING FOR YOUR TEAM</div>${S.guides.filter(g=>!g.approved||!g.peer||g.flagged).map(g=>`<div class="hbar"><span>${esc(g.title)}</span><span style="color:var(--ink2)">${!g.approved?"expert approval":g.flagged?"correction":"peer check"}</span></div>`).join("")||'<p class="sub" style="margin:0">Nothing waiting.</p>'}`,
+  cfo:`<div class="lab" style="margin-top:0">COST EXPOSURE BY TOPIC</div>${ts.map(x=>`<div class="hbar"><span>${esc(x.t.name)}</span><div class="bar"><i style="width:${Math.round(x.r/100*HRS[x.t.id]/10*100)}%;background:var(--red)"></i></div><b style="width:80px">${eur(Math.round(x.r/100*HRS[x.t.id]*EUR_H))}</b></div>`).join("")}<p class="sub" style="font-size:12px;margin:8px 0 0">Sample assumption: ${eur(EUR_H)} per hour of downtime × hours lost per incident × risk.</p>`,
+  ceo:`<div class="lab" style="margin-top:0">POINTS BY PERSON</div>${bars([["Klaus (expert)",Math.min(100,Math.round(S.pts.klaus/5)),"var(--violet)"],["Monika (peer)",Math.min(100,Math.round(S.pts.monika/5)),"var(--blue)"],["Lena (learner)",Math.min(100,Math.round(S.pts.lena/5)),"var(--pink)"]]).replace(/(\d+)%<\/b>/g,"$1%</b>")}<p class="sub" style="font-size:12px;margin:8px 0 0">Bars show points as a share of 500. Exact numbers below.</p>`};
+ $("roleBox").innerHTML=boxes[S.role]||"";$("roleBox").classList.toggle("hide",!boxes[S.role]);
+ $("exact").innerHTML=`<table><thead><tr><th>Topic</th><th>Area</th><th>Owner</th><th>Priority</th><th class="n">Verified</th><th class="n">Risk</th><th class="n">Guides</th><th class="n">Exposure</th></tr></thead><tbody>${ts.map(x=>`<tr><td>${esc(x.t.name)}</td><td>${esc(x.t.area)}</td><td>${esc(x.t.owner)}</td><td>${prio(x.t)}</td><td class="n">${x.v}%</td><td class="n">${x.r}%</td><td class="n">${S.guides.filter(g=>g.topic===x.t.id).length}</td><td class="n">${eur(Math.round(x.r/100*HRS[x.t.id]*EUR_H))}</td></tr>`).join("")}</tbody></table><table><thead><tr><th>Person</th><th class="n">Points</th><th class="n">Redeemed</th></tr></thead><tbody>${["klaus","monika","lena"].map(w=>`<tr><td>${w[0].toUpperCase()+w.slice(1)}</td><td class="n">${S.pts[w]}</td><td class="n">${S.redeemed.filter(x=>x.who===w).length}</td></tr>`).join("")}</tbody></table>`;
+ $("exact").classList.toggle("hide",!S.exact);$("exactBtn").textContent=S.exact?"Hide exact data":"Show exact data";
+ const RL=["klaus","monika","lena","vp","cfo","ceo"];
+ const isAdm=!!S.admins[S.role]&&adminOn;$("adminLab").classList.toggle("hide",!isAdm&&S.role!=="ceo");$("access").classList.toggle("hide",!isAdm);
+ $("adminNote").textContent=isAdm?"Admin mode is on. New lessons are checked against company documents, then approved by the expert and confirmed by a peer.":`Admin mode is off. Turn it on in the menu bar. It needs approval from ${BOSS[S.role]?NAME[BOSS[S.role]]+", your direct superior":"no one (top of the company)"}.`;
+ if(isAdm){const P=["klaus","monika","lena","vp","cfo","ceo"];
+ $("access").innerHTML=`<div style="padding:14px 14px 0"><b>Passkey tool</b><p class="sub" style="font-size:12.5px;margin:2px 0 8px">Each person enters with the passkey for their role. A job change issues a new passkey; the old one stops working.</p></div><table><thead><tr><th>Person</th><th>Role</th><th>Passkey <button class="link" id="reveal" style="color:var(--violet);font-size:12px">${S.reveal?"hide":"show"}</button></th><th>Admin</th><th></th><th>Change job</th></tr></thead><tbody>${P.map(r=>`<tr><td>${NAME[r]}</td><td>${esc(S.jobs[r])}</td><td style="font-family:ui-monospace,monospace">${S.reveal?KEYS[r]:"••••••"}</td><td>${S.admins[r]?`<span class="pill" style="color:var(--green);background:color-mix(in srgb,var(--green) 14%,transparent);margin:0">Approved${BOSS[r]?" by "+NAME[BOSS[r]].split(" ")[0]:""}</span>`:`<span class="sub" style="margin:0;font-size:12px">Off</span>`}</td><td><button class="btn soft" style="min-height:30px;padding:0 10px;font-size:12.5px" data-regen="${r}">New passkey</button></td><td><input class="ain" style="margin:0;padding:6px 8px;min-height:30px;width:150px" id="job-${r}" placeholder="New job title"> <button class="btn soft" style="min-height:30px;padding:0 10px;font-size:12.5px" data-promo="${r}">Apply</button></td></tr>`).join("")}</tbody></table>
+ <div style="padding:14px"><b>Create mode · new course</b><div class="seg2" style="margin:8px 0"><button data-cm="visual" class="${cmode==="visual"?"on":""}">Visual</button><button data-cm="code" class="${cmode==="code"?"on":""}">Code</button></div>${cmode==="code"?`<p class="sub" style="font-size:12.5px;margin:2px 0 8px">Write the course as JSON: pages become lessons, quiz options become knowledge checks. Attach PDFs below.</p><textarea class="ain code" id="cCode" spellcheck="false">${esc(CODE_SAMPLE)}</textarea><label class="pdf"><input type="file" id="cPdf" accept="application/pdf" multiple> + Attach PDFs</label><div id="pdfList" class="sub" style="font-size:12.5px;margin:6px 0"></div><button class="btn" id="runCode">Build course from code</button></div><div style="display:none">`:""}<p class="sub" style="font-size:12.5px;margin:2px 0 8px">Pick the lessons employees should learn, in order.</p><input class="ain" id="cTitle" placeholder="Course title, e.g. Press 3 for new technicians">${S.guides.map(g=>`<label class="lesson"><input type="checkbox" class="cPick" value="${g.id}"> ${esc(g.title)}</label>`).join("")}<button class="btn" id="mkCourse" style="margin-top:8px">Create course</button></div><div style="padding:0 14px 14px"><b>Add a lesson from a company document</b><p class="sub" style="font-size:12.5px;margin:2px 0 8px">It goes to the expert and a peer for approval before anyone can use it.</p>
+ <input class="ain" id="aTitle" placeholder="Title"><select class="ain" id="aTopic">${S.topics.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join("")}</select><input class="ain" id="aSrc" placeholder="Source document, e.g. Maintenance manual MM-114, p. 12"><textarea class="ain" id="aText" placeholder="Information from the document"></textarea><button class="btn" id="addDoc">Add for verification</button></div>`}
+ const who=S.role==="klaus"?"klaus":S.role==="monika"?"monika":"lena";
+ $("wallet").innerHTML=[[S.pts.klaus,"Klaus · expert points","#b28bff,#7a4dff"],[S.pts.monika,"Monika · peer points","#6aa2ff,#3a5bff"],[S.pts.lena,"Lena · learner points","#ff9be0,#d84fff"]].map(s=>`<div class="tile" style="background:linear-gradient(150deg,${s[2]})"><b>${s[0]}</b><span>${s[1]}</span></div>`).join("");
+ const isP=["klaus","monika","lena"].includes(S.role);
+ $("shop").innerHTML=Object.entries(SHOP).map(([k,it])=>`<div class="cell nl"><div class="t">${esc(it[0])}<small>${it[1]} points</small></div>${isP?`<button class="btn ${S.pts[who]>=it[1]?"":"soft"}" style="min-height:34px" data-buy="${k}">Redeem</button>`:""}</div>`).join("")+(S.redeemed.length?`<div class="cell nl"><div class="t"><small>Redeemed: ${S.redeemed.map(x=>esc(x.item)+" ("+x.who+")").join(", ")}</small></div></div>`:"");
+ $("wRisk").textContent=hallRisk()+"%";$("wRiskS").textContent=hallRisk()+"% risk";$("wRing").innerHTML=ring("w",100-hallRisk(),"#fff",44,6);$("wWho").textContent=isP?ROLES[S.role].split(" ")[0]+" points":"Role";$("wPts").textContent=isP?S.pts[who]:S.role.toUpperCase();$("wLast").textContent=S.last;
+}
+$("exactBtn").onclick=()=>{S.exact=!S.exact;render()};
+let pkRole=null;
+function askPasskey(r){pkRole=r;$("pkT").textContent=`Sign in as ${ROLES[r]}`;$("pkTxt").textContent=`${ROLES[r]} sees ${r==="ceo"?"everything and controls access":r==="cfo"?"cost and reward information":"operations information"}. Confirm with your passkey.`;$("fp").className="fp";$("pk").classList.add("show");$("veil").classList.add("show")}
+const closePk=()=>{$("pk").classList.remove("show");$("veil").classList.remove("show")};
+$("pkX").onclick=closePk;$("veil").addEventListener("click",closePk);
+$("pkGo").onclick=()=>{$("fp").className="fp scan";setTimeout(()=>{$("fp").className="fp ok";setTimeout(()=>{closePk();S.unlocked[pkRole]=true;S.role=pkRole;log(`Signed in with passkey · ${ROLES[pkRole]}`);cur=null;route();notify(`Signed in as ${ROLES[pkRole]}.`)},450)},900)};
+/* live widget, like a game bar: shows itself while recording, hides with ⌥G */
+let wt=null,ws=0;const W=$("widget");
+const showW=x=>W.classList.toggle("hide",!x);
+$("wToggle").onclick=()=>showW(W.classList.contains("hide"));$("wClose").onclick=()=>showW(false);
+document.addEventListener("keydown",e=>{if(e.altKey&&(e.key==="g"||e.key==="G"||e.code==="KeyG")){e.preventDefault();showW(W.classList.contains("hide"))}});
+function widgetRec(x){$("wDot").classList.toggle("on",x);$("wWave").classList.toggle("on",x);$("wRec").textContent=x?"Recording":"Live";if(x)$("widget").classList.remove("mini");clearInterval(wt);
+ if(x){showW(true);ws=0;$("wTime").textContent="00:00";wt=setInterval(()=>{ws++;$("wTime").textContent=String(Math.floor(ws/60)).padStart(2,"0")+":"+String(ws%60).padStart(2,"0")},1000)}else setTimeout(()=>showW(false),2500)}
+
+function setMe(){try{renderOverview()}catch(e){}$("meAv").textContent=NAME[S.role].split(" ").map(x=>x[0]).join("");$("meName").textContent=NAME[S.role];$("meRole").textContent=S.jobs[S.role]}
+$("lhint").innerHTML=Object.keys(KEYS).map(r=>`${esc(NAME[r])} · ${esc(JOB[r])}: <b>${KEYS[r]}</b>`).join("<br>");
+const refreshHint=()=>{$("lhint").innerHTML=Object.keys(KEYS).map(r=>`${esc(NAME[r])} · ${esc(S.jobs[r])}: <b>${KEYS[r]}</b>`).join("<br>")};
+$("lform").onsubmit=e=>{e.preventDefault();const k=$("lkey").value.trim().toUpperCase();const r=Object.keys(KEYS).find(x=>KEYS[x]===k);
+ if(!r){$("lmsg").textContent="Passkey not recognised by the company directory.";$("lmsg").style.color="var(--red)";return}
+ $("lform").classList.add("hide");$("lfp").classList.remove("hide");$("lfp").className="fp scan";$("lmsg").style.color="";$("lmsg").textContent="Checking the company directory…";
+ setTimeout(()=>{$("lfp").className="fp ok";$("lmsg").textContent=`${NAME[r]} · ${S.jobs[r]}. Setting up your workspace…`;
+  setTimeout(()=>{S.role=r;setMe();cur=null;location.hash="#overview";route();$("login").classList.add("out");notify(`Welcome, ${NAME[r].split(" ")[0]}. Your workspace is set up for ${S.jobs[r]}.`)},900)},1000)};
+$("signout").onclick=()=>{closeMenus();adminOn=false;$("adminBtn").textContent="Admin: off";refreshHint();$("lkey").value="";$("lmsg").textContent="";$("lform").classList.remove("hide");$("lfp").className="fp hide";$("login").classList.remove("out");setTimeout(()=>$("lkey").focus(),100)};
+
+$("q").addEventListener("input",()=>{const q=$("q").value.trim().toLowerCase();if(q.length<2){$("sres").classList.add("hide");return}
+ const gs=S.guides.filter(g=>[g.title,...g.steps,...g.warns,...g.tips].join(" ").toLowerCase().includes(q)).map(g=>`<button data-res="g|${g.id}">${esc(g.title)}<small>Guide · ${esc(g.by)} · ${100-vOf(g)}% risk</small></button>`);
+ const ts=S.topics.filter(t=>(t.name+" "+t.area+" "+t.owner).toLowerCase().includes(q)).map(t=>`<button data-res="t|${t.id}">${esc(t.name)}<small>Topic · ${esc(t.area)} · ${100-verif(t)}% risk</small></button>`);
+ const ls=LOCKED.filter(l=>l[0].toLowerCase().includes(q)||l[1].toLowerCase().includes(q)).map(l=>`<button class="lock" data-lockreq="${esc(l[0])}">🔒 ${esc(l[0])}<small>${esc(l[1])} · locked, needs admin approval</small></button>`);const cs=S.courses.filter(c=>c.title.toLowerCase().includes(q)).map(c=>`<button data-res="g|${c.ids[0]}">${esc(c.title)}<small>Course · ${c.ids.length} lessons</small></button>`);const all=[...gs,...cs,...ts,...ls];$("sres").innerHTML=all.join("")||'<div class="sub" style="padding:8px 10px;margin:0;font-size:13px">No results</div>';$("sres").classList.remove("hide")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("sres").classList.add("hide");if((e.metaKey||e.ctrlKey)&&e.key==="k"){e.preventDefault();$("q").focus()}});
+
+const NAMES2={stats:"Docs"};Object.assign(NAMES,NAMES2);
+const MODELS={1:{n:"Model 1 · Deep",bonus:5,t:1400},2:{n:"Model 2 · Balanced",bonus:0,t:700},3:{n:"Model 3 · Fast",bonus:-10,t:250}};
+const LOCKED=[["Hall 3 shift budget 2027","Finance · cloud"],["Supplier contracts · press parts","Purchasing · cloud"],["Safety incident report Q3","HSE · cloud"],["Maintenance manual MM-114","Engineering · cloud"]];
+let adminOn=false;
+$("adminBtn").onclick=()=>{if(!S.admins[S.role]){requestAdmin();return}adminOn=!adminOn;$("adminBtn").textContent="Admin: "+(adminOn?"on":"off");render();notify(adminOn?"Admin mode on. Create mode and the passkey tool are in Docs.":"Admin mode off.")};
+
+function renderCourses(){const C=S.courses.map(c=>{const ls=c.ids.map(id=>S.guides.find(g=>g.id==id)).filter(Boolean),done=ls.filter(g=>g.quiz).length,pc=ls.length?Math.round(done/ls.length*100):0;
+ return `<div class="card course"><div class="gtop">${ring("c"+c.title,pc,"var(--violet)",48,6)}<div style="flex:1"><h2 style="font-size:17px">${esc(c.title)}</h2><small>${ls.length} lessons · ${pc}% completed · created by ${esc(c.by)}${c.pdfs&&c.pdfs.length?" · PDFs: "+c.pdfs.map(esc).join(", "):""}</small></div></div>${ls.map((g,i)=>`<div class="lesson"><span class="chk ${g.quiz?"ok":""}">${g.quiz?"✓":i+1}</span><span style="flex:1">${esc(g.title)}</span><button class="link" style="color:var(--violet);min-height:30px" data-res="g|${g.id}">Open</button></div>`).join("")}</div>`});
+ $("courses").innerHTML=C.join("")||'<p class="sub">No courses yet.</p>';
+ $("cloud").innerHTML=[...S.guides.filter(g=>g.pdf).map(g=>[g.pdf.name,(vOf(g)>=100?"Verified":"Verification pending · "+vOf(g)+"%")+" · "+g.title,0,g.id]),...S.guides.filter(g=>g.src).map(g=>[g.src,"Linked to "+g.title,0]),...LOCKED.map(l=>[l[0],l[1],1])].map(d=>`<div class="cell nl ${d[2]?"lock":""}"><div class="t">${d[2]?"🔒 ":""}${esc(d[0])}<small>${esc(d[1])}${d[2]?" · needs admin approval":""}</small></div>${d[2]?`<button class="btn soft" style="min-height:30px;font-size:12.5px" data-lockreq="${esc(d[0])}">Request</button>`:d[3]?`<button class="btn soft" style="min-height:30px;font-size:12.5px" data-doc="${d[3]}">View</button>`:""}</div>`).join("")}
+
+const BOSS={lena:"klaus",klaus:"vp",monika:"vp",vp:"ceo",cfo:"ceo",ceo:null};
+function requestAdmin(){const boss=BOSS[S.role];if(!boss)return;if(S.requests.some(q=>q.from===S.role&&!q.done)){notify(`Already waiting for ${NAME[boss]}.`);return}
+ S.requests.push({from:S.role,to:boss});log(`Admin mode requested · ${NAME[S.role]} → ${NAME[boss]}`);render();notify(`Request sent to ${NAME[boss]}, your direct superior.`)}
+const closeMenus=()=>document.querySelectorAll(".drop").forEach(m=>m.classList.add("hide"));
+document.addEventListener("click",e=>{if(!e.target.closest(".menu"))closeMenus()});
+function setMode(m){const r=document.documentElement;if(m==="auto")delete r.dataset.theme;else r.dataset.theme=m;document.querySelectorAll("[data-mode]").forEach(x=>x.classList.toggle("on",x.dataset.mode===m));try{localStorage.setItem("we-mode",m)}catch(e){}}
+function setWall(w){const r=document.documentElement;if(w==="aurora")delete r.dataset.wall;else r.dataset.wall=w;document.querySelectorAll("[data-wall]").forEach(x=>x.classList.toggle("on",x.dataset.wall===w));try{localStorage.setItem("we-wall",w)}catch(e){}}
+try{setMode(localStorage.getItem("we-mode")||"light");setWall(localStorage.getItem("we-wall")||"aurora")}catch(e){setMode("light");setWall("aurora")}
+document.querySelectorAll("[data-model]").forEach(x=>x.classList.toggle("on",x.dataset.model==="2"));
+function renderProf(){const m=S.me[S.role]||{},ini=NAME[S.role].split(" ").map(x=>x[0]).join("");
+ $("m-prof").innerHTML=`<div class="pav">${ini}</div><h3>${esc(NAME[S.role])}</h3><p>${esc(S.jobs[S.role])}${BOSS[S.role]?" · reports to "+esc(NAME[BOSS[S.role]]):""}</p>
+ <label for="p-phone">Phone</label><input class="ain" id="p-phone" value="${esc(m.phone||"")}" placeholder="+49 …">
+ <label for="p-dept">Department</label><input class="ain" id="p-dept" value="${esc(m.dept||"")}" placeholder="e.g. Maintenance, Hall 3">
+ <label for="p-skills">Skills and certificates</label><input class="ain" id="p-skills" value="${esc(m.skills||"")}" placeholder="e.g. Hydraulics, CNC, welding">
+ <label for="p-about">About me</label><textarea class="ain" id="p-about" style="min-height:60px" placeholder="What colleagues can ask you about">${esc(m.about||"")}</textarea>
+ <div class="btns" style="margin-top:10px"><button class="btn" id="saveProf" style="flex:1">Send update to company</button></div>
+ <div class="btns" style="margin-top:6px"><button class="btn soft" id="profAdmin" style="flex:1">${S.admins[S.role]?(adminOn?"Turn admin mode off":"Turn admin mode on"):S.requests.some(q=>q.from===S.role&&!q.done)?"Admin request pending…":"Request admin mode"}</button></div>`}
+function renderOverview(){const h=new Date().getHours();$("hello").textContent=`${h<12?"Good morning":h<18?"Good afternoon":"Good evening"}, ${NAME[S.role].split(" ")[0]}`;
+ const ts=S.topics,atRisk=ts.filter(t=>verif(t)<80).length,ver=S.guides.filter(g=>g.approved&&g.peer&&!g.flagged).length;
+ $("kpis").innerHTML=[[atRisk,"topics at risk","var(--red)"],[ver,"guides fully approved","var(--green)"],[S.courses.length,"courses to learn from","var(--violet)"]].map(k=>`<div class="kpi"><b style="color:${k[2]}">${k[0]}</b><span>${k[1]}</span></div>`).join("");
+ const N=[];const pend=S.guides.filter(g=>!g.approved&&(g.by==="Klaus Weber"||g.src));
+ if(S.role==="klaus"){pend.forEach(g=>N.push([`Approve “${g.title}”`,"#guides"]));S.bounties.filter(b=>!b.done).forEach(b=>N.push([`Answer: ${b.q}`,"#capture"]));N.push(["Record your next topic: CNC calibration","#capture"])}
+ if(S.role==="monika")S.guides.filter(g=>g.approved&&!g.peer).forEach(g=>N.push([`Confirm “${g.title}” as peer`,"#guides"]));
+ if(S.role==="lena"){S.guides.filter(g=>g.approved&&!g.quiz).forEach(g=>N.push([`Learn “${g.title}” and pass the check`,"#guides"]));N.push([`Redeem points: you have ${S.pts.lena}`,"#rewards"])}
+ if(["vp","cfo","ceo"].includes(S.role)){N.push(["Review the risk by topic","#risk"]);N.push(["Open company Docs","#stats"])}
+ S.requests.filter(q=>q.to===S.role&&!q.done).forEach(q=>N.unshift([`Approve admin mode for ${NAME[q.from]}`,"#stats"]));
+ $("next").innerHTML=N.slice(0,5).map(n=>`<a class="cell nl" href="${n[1]}" style="text-decoration:none;color:inherit"><div class="t">${esc(n[0])}</div><span class="car">›</span></a>`).join("")||'<div class="cell nl"><div class="t" style="color:var(--ink2)">You are all caught up.</div></div>'}
+let cmode="visual";
+const CODE_SAMPLE=`{
+  "title": "Press 3 safety course",
+  "pages": [
+    { "title": "Lock out the press", "text": "Switch the press off at the main switch. Wait until the pressure gauge shows zero. Never open the cover while the gauge is above zero." },
+    { "title": "Valve check", "text": "Open the side cover. Check the hydraulic valve on the left. In my experience the valve is stiff when the hall is cold." }
+  ],
+  "quiz": [
+    { "q": "When may you open the cover?", "options": ["When the gauge shows zero", "After 5 minutes", "Any time"], "answer": 0 }
+  ]
+}`;
+let pdfs=[];
+document.addEventListener("change",e=>{if(e.target.id==="cPdf"){pdfs=[...e.target.files].map(f=>f.name);$("pdfList").textContent=pdfs.length?"Attached: "+pdfs.join(", "):""}});
+function runCode(){let c;try{c=JSON.parse($("cCode").value)}catch(err){notify("Code error: "+err.message.slice(0,80));return}
+ if(!c.title||!Array.isArray(c.pages)||!c.pages.length){notify("The code needs a title and at least one page.");return}
+ const t=S.topics[0],ids=c.pages.map(pg=>{const g=structure(String(pg.text||""),t);g.title=String(pg.title||"Page");g.by="Admin · "+NAME[S.role];g.src="Course code";if(c.quiz&&c.quiz[0])g.cq=c.quiz[0];S.guides.push(g);return g.id});
+ S.courses.push({title:String(c.title),by:NAME[S.role],ids,pdfs:[...pdfs]});log(`Course built from code · ${c.title}`);pdfs=[];cmode="visual";go("guides");notify(`Course “${c.title}” built: ${ids.length} pages${c.quiz?", "+c.quiz.length+" quiz question(s)":""}. Lessons await expert approval.`)}
+/* widget: pill toggles the expanded panel */
+$("wPill").onclick=()=>{const m=$("widget").classList.toggle("mini");$("wPill").setAttribute("aria-expanded",!m)};
+const tick=()=>{$("clock").textContent=new Date().toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})};tick();setInterval(tick,30000);
+window.addEventListener("resize",setRole);
+fresh();setMe();route();
+}
+</script>
+</body>
+</html>
